@@ -360,6 +360,21 @@ Replaces the homepage and colours of the "Workbench" redesign above; the fonts a
   Playwright 61; 127 pages built. Not checked: a real GPU or a physical phone (the test browser
   draws WebGL on the CPU).
 
+### Design and 3D skills in the guide (same branch, 2026-12-28)
+
+- **New page** `toolkit/design-skills` (both locales, generated): what to install, commands, when to
+  use each skill, a working sequence, when 3D is worth it, what to avoid.
+- **Pointers:** Phase 0 section 0.6 (renamed "Install the skills"), Phase 3 step 4, build loop
+  step 4, tools table, integrations table, quick reference, sources, homepage, concept page.
+- **Checklist:** the two new F0 items are last in their sections on purpose. Item ids are
+  positional, so inserting one higher up would shift visitors' saved ticks.
+- **Verification date per page:** a rule in `scripts/lib/page-map.mjs` can set `verified`; other
+  generated pages keep `LAST_VERIFIED`.
+- **Checked by installing** in a throwaway folder: `frontend-design`, `design`, `figma` and
+  `impeccable` plugins, and the skills from `vercel-labs/agent-skills`, `cloudai-x/threejs-skills`
+  and `anthropics/skills`. **Not run:** the `threejs-devtools-mcp` server itself (from its README).
+- **Left out on purpose:** `anthropics/claude-plugins-community`, which its README marks deprecated.
+
 ## Gotchas
 
 - Astro 7's MDX compiler is `satteri`, not `@mdx-js/mdx`. `check-mdx.mjs` resolves it from

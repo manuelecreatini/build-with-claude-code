@@ -196,7 +196,7 @@ for (const page of pages) {
     `# Generated from ${SOURCE_REL} by scripts/split-playbook.mjs. Edit the source, not this file.`,
     `title: ${yaml(cleanTitle(page.title))}`,
     `description: ${yaml(describe(page.body))}`,
-    `lastVerified: ${LAST_VERIFIED}`,
+    `lastVerified: ${rule.verified ?? LAST_VERIFIED}`,
     `editUrl: ${REPO_BLOB}${SOURCE_REL}?plain=1#L${page.line}`,
     rule.phase ? `phase: ${rule.phase}` : null,
     rule.order !== undefined ? `sidebar:\n  order: ${rule.order}` : null,

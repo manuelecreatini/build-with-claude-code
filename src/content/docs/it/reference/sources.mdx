@@ -1,26 +1,34 @@
 ---
 # Generated from content-source/playbook.it.md by scripts/split-playbook.mjs. Edit the source, not this file.
 title: "Appendice B · Fonti e data di verifica"
-description: "Tutte le fonti sono state consultate l'11–12 novembre 2026. Le pagine prezzi e la documentazione cambiano spesso: ricontrolla prima di acquistare o se un…"
+description: "Tutte le fonti sono state consultate l'11–12 novembre 2026, tranne quelle sulle skill di design e 3D, consultate il 28 dicembre 2026. Le pagine prezzi e la…"
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L3069
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L3220
 sidebar:
   order: 4
 ---
 
 import Term from '~/components/Term.astro';
 
-Tutte le fonti sono state consultate l'11–12 novembre 2026. Le pagine prezzi e la documentazione cambiano spesso: ricontrolla prima di acquistare o se un comando non risponde come descritto.
+Tutte le fonti sono state consultate l'11–12 novembre 2026, tranne quelle sulle <Term id="skill">skill</Term> di design e 3D, consultate il 28 dicembre 2026. Le pagine prezzi e la documentazione cambiano spesso: ricontrolla prima di acquistare o se un comando non risponde come descritto.
 
 | Fonte | Usata per |
 |---|---|
-| **<Term id="skill">Skill</Term> di Matt Pocock** |  |
+| **Skill di Matt Pocock** |  |
 | README di `mattpocock/skills`<br />[https://github.com/mattpocock/skills](https://github.com/mattpocock/skills) | Elenco e classificazione delle 27 skill, installazione (<Term id="plugin">plugin</Term> e skills.sh), `/setup-matt-pocock-skills`, motivazioni. |
 | `skills/engineering/wayfinder/SKILL.md` (stesso <Term id="repository">repository</Term>) | Mappa, <Term id="decision-ticket">decision ticket</Term>, tipi, nebbia, frontiera, regole di sessione. |
 | `skills/productivity/handoff/SKILL.md` | Contenuto e posizione del documento di handoff. |
 | `skills/engineering/to-spec/SKILL.md`, `to-tickets/SKILL.md`, `implement/SKILL.md`, `setup-matt-pocock-skills/SKILL.md` | Sezioni della spec, fette verticali, approvazione prima della pubblicazione, disciplina di implementazione, label di triage. |
 | AI Hero, pagina «The /wayfinder Skill»<br />[https://www.aihero.dev/skills-wayfinder](https://www.aihero.dev/skills-wayfinder) | Quando usare `/wayfinder` rispetto a `/grill-with-docs`; problemi noti e mitigazioni. |
 | AI Hero, indice e changelog delle skill<br />[https://www.aihero.dev/skills.md](https://www.aihero.dev/skills.md) | Versioni 1.1 (luglio 2026), 1.2 (agosto 2026), 1.3 (ottobre 2026) e rinomine. |
+| **Skill di design e 3D** |  |
+| Marketplace di Anthropic<br />[https://github.com/anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) e [https://github.com/anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Plugin `frontend-design`, `figma` e `design`: contenuto e installazione. |
+| Repository `anthropics/skills`<br />[https://github.com/anthropics/skills](https://github.com/anthropics/skills) | `algorithmic-art`, `canvas-design`; contenuto del plugin `example-skills`. |
+| Repository `vercel-labs/agent-skills`<br />[https://github.com/vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `web-design-guidelines`: cosa controlla, installazione. |
+| Repository `CloudAI-X/threejs-skills`<br />[https://github.com/CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Le 18 skill three.js, installazione. |
+| Repository `threejs-devtools-mcp`<br />[https://github.com/DmitriyGolub/threejs-devtools-mcp](https://github.com/DmitriyGolub/threejs-devtools-mcp) | Cosa fa l'ispettore della scena, installazione. |
+| Repository `pbakaus/impeccable`<br />[https://github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | L'alternativa a `frontend-design`: comandi e controllo automatico. |
+| Discover plugins e Plugin security<br />[https://code.claude.com/docs/en/discover-plugins](https://code.claude.com/docs/en/discover-plugins) e [https://code.claude.com/docs/en/plugins/security](https://code.claude.com/docs/en/plugins/security) | Installazione dei plugin, `/reload-plugins`, avviso sui plugin di terze parti. |
 | **Claude Code (documentazione ufficiale)** |  |
 | Quickstart<br />[https://code.claude.com/docs/en/quickstart](https://code.claude.com/docs/en/quickstart) | Installazione per Windows, macOS e Linux; account; comandi essenziali. |
 | Commands<br />[https://code.claude.com/docs/en/commands](https://code.claude.com/docs/en/commands) | Comandi nativi e skill incluse, alias, requisiti. |
@@ -38,5 +46,5 @@ Tutte le fonti sono state consultate l'11–12 novembre 2026. Le pagine prezzi e
 | Sentry, tramite Activepieces, «Sentry Pricing 2026» (dati controllati il 3/11/2026) | Piano Developer: 1 utente, 5.000 errori al mese. Fonte terza: verifica su sentry.io. |
 
 :::note[Come mantenere aggiornato il playbook]
-Una volta al trimestre: (1) confronta l'elenco delle skill con il README di `mattpocock/skills` e leggi il changelog su aihero.dev; (2) scorri `/release-notes` in Claude Code; (3) ricontrolla le pagine prezzi; (4) aggiorna template e quick reference. Puoi chiedere a Claude di farlo per te con un'attività pianificata.
+Una volta al trimestre: (1) confronta l'elenco delle skill con il README di `mattpocock/skills` e leggi il changelog su aihero.dev, poi controlla che le skill di design e 3D siano ancora mantenute; (2) scorri `/release-notes` in Claude Code; (3) ricontrolla le pagine prezzi; (4) aggiorna template e quick reference. Puoi chiedere a Claude di farlo per te con un'attività pianificata.
 :::

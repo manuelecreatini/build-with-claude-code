@@ -3,7 +3,7 @@
 title: "Reference · Quick reference: the exact sequence"
 description: "Build with Claude Code"
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L2956
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L3106
 sidebar:
   order: 2
 ---
@@ -17,6 +17,7 @@ import Term from '~/components/Term.astro';
 | **F0** | Install (once) | `winget install --id Git.Git -e · ... GitHub.cli · OpenJS.NodeJS.LTS · Microsoft.VisualStudioCode; irm https://claude.ai/install.ps1 \| iex` | `claude --version` ok |
 |  | Connect <Term id="git-github">GitHub</Term> | `gh auth login` | gh auth status |
 |  | <Term id="skill">Skills</Term> (once) | `claude plugin install mattpocock-skills@claude-plugins-official` | /skills |
+|  | Design skills (once, if there is an interface) | `claude plugin install frontend-design@claude-plugins-official · claude plugin marketplace add anthropics/knowledge-work-plugins · claude plugin install design@knowledge-work-plugins` | /skills |
 |  | Context (once) | `/statusline show model, branch and context % · /autocompact 200k` | status line |
 |  | New project | `mkdir C:\dev\<name> · cd · git init · claude · scaffolding prompt (0.7)` | <Term id="claudemd">CLAUDE.md</Term>, docs/ |
 |  | Publish | `git add -A · git commit -m "chore: project scaffold" · gh repo create <name> --private --source=. --remote=origin --push` | private repo |

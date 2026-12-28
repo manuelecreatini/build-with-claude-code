@@ -3,7 +3,7 @@
 title: "Phase 0 · Project and environment setup"
 description: "Have your computer, accounts and repository ready: Claude Code installed and connected to GitHub, Matt Pocock's skills configured, standard folder structure."
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L281
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L282
 phase: F0
 ---
 
@@ -21,7 +21,7 @@ import Role from '~/components/Role.astro';
 | **Goal** | Have your computer, accounts and <Term id="repository">repository</Term> ready: Claude Code installed and connected to <Term id="git-github">GitHub</Term>, Matt Pocock's <Term id="skill">skills</Term> configured, standard folder structure. |
 | **Input** | Just the working name of the project. |
 | **Output** | Tools installed; private GitHub repository with the standard structure; `CLAUDE.md`; `.claude/settings.json`; skills configured; GitHub labels. |
-| **Tools** | <Term id="winget">winget</Term>, Git, GitHub <Term id="cli-terminal">CLI</Term> (`gh`), <Term id="nodejs-npm-npx">Node.js</Term>, VS Code, Claude Code, `mattpocock-skills` <Term id="plugin">plugin</Term>. |
+| **Tools** | <Term id="winget">winget</Term>, Git, GitHub <Term id="cli-terminal">CLI</Term> (`gh`), <Term id="nodejs-npm-npx">Node.js</Term>, VS Code, Claude Code, `mattpocock-skills` <Term id="plugin">plugin</Term>; design skills if the product has an interface. |
 | **Gate** | None. |
 | **Typical time** | 1–2 hours the first time on your computer; 10–15 minutes for every new project. |
 
@@ -223,13 +223,15 @@ Commands that need the terminal's own dialogs reply *isn't available in this env
 
 </UnderTheHood>
 
-## 0.6 Install Matt Pocock's skills (once per computer)
+## 0.6 Install the skills (once per computer)
 
 <Only surface="desktop">
 
 In the desktop app, plugins are managed from the **+** button next to the prompt box: **Plugins → Add plugins** opens the plugin browser, where you can search for `mattpocock-skills`. Then type `/` in the prompt box: the plugin's skills appear in the list. The notes below on skill names and the `code-review` clash apply to the desktop app too.
 
 </Only>
+
+### Matt Pocock's skills: for every project
 
 Matt Pocock's skills[^16] are an open-source set (MIT licence) of engineering procedures: discovery, specification, splitting the work, <Term id="tdd">TDD</Term>, review, handoff. For Claude Code the method recommended by the README is the plugin, which updates itself:
 
@@ -245,6 +247,19 @@ Alternatively, inside a session: `/plugin install mattpocock-skills@claude-plugi
 - **Clash on `code-review`.** Claude Code already has a bundled `/code-review`: the short name starts that one. Matt Pocock's review is called with `/mattpocock-skills:code-review`.
 - **Only one install method.** The alternative `npx skills@latest add mattpocock/skills` copies the skills into the project as editable files, which you update by hand with `npx skills@latest update`. Don't use both methods: you would have every skill twice.
 :::
+
+### Design skills: if your product has an interface
+
+Matt Pocock's skills don't cover how a product looks. If yours has screens, add two plugins published by Anthropic <Role as="integration" />: `frontend-design` sets a visual direction before the code, `design` reviews screens, copy and accessibility.
+
+**PowerShell · install the design plugins**
+```powershell
+claude plugin install frontend-design@claude-plugins-official
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins
+```
+
+Two more sets go in the single project, once you have created it (0.7): Vercel's interface review for every website or web app, and the three.js skills only if you need 3D. The commands, what each skill does and what to check before installing are in [Design and 3D skills](/toolkit/design-skills/).
 
 ## 0.7 Create the project and the repository (every new project)
 
@@ -446,6 +461,7 @@ Hardened security, for connectors (MCP servers):
 - [ ] Project folder outside OneDrive; private GitHub repository created and connected.
 - [ ] Standard structure, `CLAUDE.md` and `.claude/settings.json` present in the first commit.
 - [ ] `/setup-matt-pocock-skills` run; `build-phase` and `tech-debt` labels created.
+- [ ] If the product has an interface: `frontend-design` and `design` plugins installed and visible in `/skills`.
 
 :::tip[Definition of Done · Phase 0]
 From a new terminal, `claude` starts in the project folder, `/skills` shows Matt Pocock's skills, `gh repo view --web` opens the private repository with the standard structure, and `CLAUDE.md` contains the `Agent skills` section.

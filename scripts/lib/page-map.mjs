@@ -2,9 +2,10 @@
 //
 // Each rule says which source heading starts a page. `re` matches the heading text (IT or EN)
 // and `level` is its depth. `drop` swallows the section (its anchor points to `alias`), and
-// `onlyIn` limits a rule to sub-headings of one level-2 page.
+// `onlyIn` limits a rule to sub-headings of one level-2 page. `verified` is the page's own
+// verification date, when it differs from LAST_VERIFIED in split-playbook.mjs.
 
-/** @typedef {{re: RegExp, level: number, slug?: string, drop?: boolean, order?: number, phase?: string, alias?: string, onlyIn?: string}} Rule */
+/** @typedef {{re: RegExp, level: number, slug?: string, drop?: boolean, order?: number, phase?: string, alias?: string, onlyIn?: string, verified?: string}} Rule */
 /** @type {Rule[]} */
 export const RULES = [
   { re: /^The AI-Assisted Build Playbook$/, level: 1, drop: true },
@@ -46,7 +47,8 @@ export const RULES = [
   { re: /^(Parte|Part) IV ·/, level: 1, drop: true, alias: 'toolkit/tools' },
   { re: /^Toolkit · (Strumenti|Tools)/, level: 2, slug: 'toolkit/tools', order: 1 },
   { re: /^Toolkit · .*Matt Pocock/, level: 2, slug: 'toolkit/pocock-skills', order: 2 },
-  { re: /^Toolkit · (Comandi|Claude Code commands)/, level: 2, slug: 'toolkit/commands', order: 3 },
+  { re: /^Toolkit · (Skill di design|Design and 3D)/, level: 2, slug: 'toolkit/design-skills', order: 3, verified: '2026-12-28' },
+  { re: /^Toolkit · (Comandi|Claude Code commands)/, level: 2, slug: 'toolkit/commands', order: 4 },
   { re: /^(Parte|Part) V ·/, level: 1, drop: true, alias: 'reference/checklist' },
   { re: /^Checklist ·/, level: 2, slug: 'reference/checklist', order: 1 },
   { re: /^(Riferimento|Reference) ·/, level: 2, slug: 'reference/quick-reference', order: 2 },

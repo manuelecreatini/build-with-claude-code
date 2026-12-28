@@ -4,7 +4,7 @@
 
 *Playbook operativo · Versione 1.0 · Novembre 2026*
 
-**Cosa contiene.** Nove fasi dall'idea al post-lancio · un build loop in otto passi · 15 template e prompt pronti all'uso · toolkit verificato (Claude Code, skill di Matt Pocock, integrazioni) · master checklist · quick reference di una pagina.
+**Cosa contiene.** Nove fasi dall'idea al post-lancio · un build loop in otto passi · 15 template e prompt pronti all'uso · toolkit verificato (Claude Code, skill di Matt Pocock, skill di design e 3D, integrazioni) · master checklist · quick reference di una pagina.
 
 Fonti primarie: documentazione ufficiale di Claude Code (code.claude.com) e repository `mattpocock/skills`, verificati l'11–12 novembre 2026. Prezzi e limiti dei servizi di terze parti verificati alla stessa data: cambiano spesso, ricontrollali prima di acquistare.
 
@@ -34,6 +34,7 @@ Fonti primarie: documentazione ufficiale di Claude Code (code.claude.com) e repo
 - **[Parte IV · Toolkit e skill](#parte-iv--toolkit-e-skill)**
   - [Toolkit · Strumenti per funzione](#toolkit--strumenti-per-funzione)
   - [Toolkit · Le skill di Matt Pocock](#toolkit--le-skill-di-matt-pocock)
+  - [Toolkit · Skill di design e 3D](#toolkit--skill-di-design-e-3d)
   - [Toolkit · Comandi di Claude Code e integrazioni](#toolkit--comandi-di-claude-code-e-integrazioni)
 - **[Parte V · Checklist e riferimento rapido](#parte-v--checklist-e-riferimento-rapido)**
   - [Checklist · Master checklist di progetto](#checklist--master-checklist-di-progetto)
@@ -53,7 +54,7 @@ Questo playbook è un sistema operativo per costruire prodotti digitali con Clau
 - **Parte I — Il metodo.** Executive overview, workflow visivo, chi fa cosa tra te e Claude.
 - **Parte II — Le nove fasi (F0–F8).** Per ogni fase: una scheda riassuntiva (obiettivo, input, output, strumenti, gate, tempo tipico), le azioni passo per passo con i comandi esatti, gli output attesi, la *Definition of Done* e gli errori più comuni.
 - **Parte III — Template e SOP.** I 15 template richiesti (T1–T15) più il `CLAUDE.md` di progetto (T0) e quattro file bonus (ADR, STATUS, pull request, segnalazione bug).
-- **Parte IV — Toolkit e skill.** Strumenti per funzione, le skill di Matt Pocock una per una, i comandi nativi di Claude Code e le integrazioni esterne, con la distinzione tra ciò che è incluso e ciò che va installato.
+- **Parte IV — Toolkit e skill.** Strumenti per funzione, le skill di Matt Pocock una per una, le skill di design e 3D, i comandi nativi di Claude Code e le integrazioni esterne, con la distinzione tra ciò che è incluso e ciò che va installato.
 - **Parte V — Checklist e riferimento rapido.** La master checklist e la quick reference di una pagina.
 - **Appendici.** Glossario minimo e fonti con data di verifica.
 
@@ -67,7 +68,7 @@ Questo playbook è un sistema operativo per costruire prodotti digitali con Clau
 | **[BUILT-IN]** | Comando nativo di Claude Code (es. `/compact`, `/clear`, `/context`). |
 | **[BUNDLED SKILL]** | Skill inclusa in Claude Code, già disponibile (es. `/code-review`, `/run`, `/verify`). |
 | **[SKILL MATT POCOCK]** | Skill del repository `mattpocock/skills`: va installata (Fase 0). |
-| **[INTEGRAZIONE]** | Strumento esterno: riga di comando, connettore MCP, servizio cloud. |
+| **[INTEGRAZIONE]** | Strumento esterno: riga di comando, connettore MCP, servizio cloud, skill di altri autori. |
 | `<nome-progetto>` | Segnaposto: sostituisci tutto il testo tra parentesi angolari. |
 | Callout blu (NOTE), arancione (WARNING), verde (TIP), rosso (CAUTION) | Nota, attenzione o limite, Definition of Done, gate di approvazione. |
 
@@ -285,7 +286,7 @@ Claude Code chiede il permesso prima di agire in base alla *permission mode* att
 | **Obiettivo** | Avere PC, account e repository pronti: Claude Code installato e collegato a GitHub, skill di Matt Pocock configurate, struttura standard delle cartelle. |
 | **Input** | Solo il nome provvisorio del progetto. |
 | **Output** | Strumenti installati; repository GitHub privato con struttura standard; `CLAUDE.md`; `.claude/settings.json`; skill configurate; label GitHub. |
-| **Strumenti** | winget, Git, GitHub CLI (`gh`), Node.js, VS Code, Claude Code, plugin `mattpocock-skills`. |
+| **Strumenti** | winget, Git, GitHub CLI (`gh`), Node.js, VS Code, Claude Code, plugin `mattpocock-skills`; skill di design se il prodotto ha un'interfaccia. |
 | **Gate** | Nessuno. |
 | **Tempo tipico** | 1–2 ore la prima volta sul PC; 10–15 minuti per ogni nuovo progetto. |
 
@@ -378,7 +379,9 @@ Apri un terminale in qualsiasi cartella, scrivi `claude` e completa il login nel
 
 In VS Code installa anche l'estensione *Claude Code* dal marketplace delle estensioni: ti dà il pannello grafico e la visualizzazione delle differenze, ma continua a usare la CLI nel terminale integrato quando ti serve un comando specifico.
 
-### 0.6 Installa le skill di Matt Pocock (una volta per PC)
+### 0.6 Installa le skill (una volta per PC)
+
+#### Skill di Matt Pocock: per ogni progetto
 
 Le skill[^16] di Matt Pocock sono un insieme open source (licenza MIT) di procedure di ingegneria: discovery, specifica, suddivisione del lavoro, TDD, review, handoff. Per Claude Code il metodo consigliato dal README è il plugin, che si aggiorna da solo:
 
@@ -395,6 +398,19 @@ In alternativa, dentro una sessione: `/plugin install mattpocock-skills@claude-p
 > - **Nomi delle skill.** Le skill di un plugin hanno il prefisso del plugin: `/mattpocock-skills:wayfinder`. Funziona anche il nome breve (`/wayfinder`) se nessun altro comando lo usa già.
 > - **Conflitto su `code-review`.** Claude Code ha già un `/code-review` incluso: il nome breve avvia quello. La review di Matt Pocock si richiama con `/mattpocock-skills:code-review`.
 > - **Un solo metodo di installazione.** L'alternativa `npx skills@latest add mattpocock/skills` copia le skill come file modificabili nel progetto, da aggiornare a mano con `npx skills@latest update`. Non usare entrambi i metodi: avresti ogni skill due volte.
+
+#### Skill di design: se il prodotto ha un'interfaccia
+
+Le skill di Matt Pocock non si occupano dell'aspetto del prodotto. Se il tuo ha delle schermate, aggiungi due plugin pubblicati da Anthropic **[INTEGRAZIONE]**: `frontend-design` fissa una direzione visiva prima del codice, `design` revisiona schermate, testi e accessibilità.
+
+**PowerShell · installazione dei plugin di design**
+```powershell
+claude plugin install frontend-design@claude-plugins-official
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins
+```
+
+Altri due set vanno nel singolo progetto, dopo averlo creato (0.7): la revisione dell'interfaccia di Vercel per ogni sito o web app, e le skill three.js solo se ti serve il 3D. I comandi, cosa fa ciascuna skill e cosa controllare prima di installare sono in [Skill di design e 3D](#toolkit--skill-di-design-e-3d).
 
 ### 0.7 Crea il progetto e il repository (ogni nuovo progetto)
 
@@ -553,6 +569,7 @@ La stessa struttura per ogni progetto: tu e Claude sapete sempre dove cercare. L
 - [ ] Cartella del progetto fuori da OneDrive; repository GitHub privato creato e collegato.
 - [ ] Struttura standard, `CLAUDE.md` e `.claude/settings.json` presenti nel primo commit.
 - [ ] `/setup-matt-pocock-skills` eseguito; label `build-phase` e `tech-debt` create.
+- [ ] Se il prodotto ha un'interfaccia: plugin `frontend-design` e `design` installati e visibili in `/skills`.
 
 > [!TIP]
 > **Definition of Done · Fase 0**
@@ -920,6 +937,7 @@ Se l'aspetto o il comportamento dell'interfaccia sono ancora incerti, chiudili p
 
 - **Mockup visivi**: `/design <brief>` **[BUNDLED SKILL]** in Claude Code (o la funzione Design nell'app Claude) crea schermate e flussi come tavole modificabili, esportabili in PNG o PDF. Richiede una sessione in cui gli artifact sono disponibili.
 - **Prototipi di comportamento**: `/prototype` **[SKILL MATT POCOCK]** costruisce un prototipo usa-e-getta, un singolo file HTML per domande di stato e logica oppure varianti di interfaccia molto diverse tra loro, alternabili da una sola pagina (quest'ultima modalità richiede che esista già il codice dell'app).
+- **Direzione visiva**: `frontend-design` **[INTEGRAZIONE]** propone palette, tipografia e layout prima del codice; `/design:design-critique` **[INTEGRAZIONE]** ti dice poi cosa non funziona in un mockup o in uno screenshot. Per il prompt e la sequenza completa vedi [Skill di design e 3D](#toolkit--skill-di-design-e-3d).
 
 Allega i risultati alla spec (sezione UI/UX) o alla issue pertinente.
 
@@ -1264,6 +1282,7 @@ Una regressione[^33] si scopre eseguendo *tutta* la suite, non solo i test nuovi
 - `/code-review` **[BUNDLED SKILL]**: cerca bug di correttezza nelle differenze correnti; accetta un livello di effort e `--fix` per applicare le correzioni. Il livello `ultra` avvia una review multi-agente in cloud (3 esecuzioni gratuite con Pro e Max, poi a crediti).
 - `/simplify` **[BUNDLED SKILL]**: quattro agenti in parallelo cercano semplificazioni e riuso; non cerca bug.
 - `/security-review` **[BUILT-IN]**: analizza le modifiche del branch rispetto al branch principale del remote alla ricerca di vulnerabilità. Obbligatoria nelle fasi che toccano login, permessi, pagamenti o dati personali.
+- `/web-design-guidelines` e `/design:accessibility-review` **[INTEGRAZIONE]**: nelle fasi che cambiano l'interfaccia, la prima controlla il codice rispetto a un elenco di regole, la seconda verifica contrasto, tastiera e screen reader. Vanno installate: vedi [Skill di design e 3D](#toolkit--skill-di-design-e-3d).
 
 #### Test manuale
 
@@ -2696,7 +2715,7 @@ S1 critical | S2 major | S3 minor | S4 cosmetic
 
 # Parte IV · Toolkit e skill
 
-*Strumenti per funzione, skill di Matt Pocock, comandi nativi di Claude Code e integrazioni esterne.*
+*Strumenti per funzione, skill di Matt Pocock, skill di design e 3D, comandi nativi di Claude Code e integrazioni esterne.*
 
 ## Toolkit · Strumenti per funzione
 
@@ -2710,7 +2729,7 @@ Lo strumento giusto per ogni funzione, con il ruolo nel playbook e i costi verif
 | Sviluppo con AI | **Claude Code** (CLI, VS Code, app desktop, web), skill di Matt Pocock, skill incluse, subagent, plan mode | Tutto il build loop. | Pro 20 USD al mese (17 annuale); Max da 100 USD al mese. |
 | Controllo di versione | **Git** + **GitHub**; GitHub Desktop come interfaccia grafica opzionale | Storia del progetto, branch per fase, pull request. | Gratis. |
 | Database | **Supabase** (Postgres, Auth, Storage, RLS), Supabase CLI per le migrazioni, connettore MCP; alternativa: Neon | Dati, login, file; migrazioni versionate. | Free: 2 progetti attivi, pausa dopo una settimana di inattività. Pro da 25 USD al mese con backup giornalieri (7 giorni). |
-| UI/UX e prototipi | **`/design`** (Claude Design), `/prototype`, shadcn/ui + Tailwind CSS; Figma opzionale | Mockup in Fase 3, varianti di interfaccia, sistema di componenti. | Inclusi o open source. |
+| UI/UX e prototipi | **`/design`** (Claude Design), `/prototype`, [skill di design](#toolkit--skill-di-design-e-3d) (`frontend-design`, `design`), shadcn/ui + Tailwind CSS; Figma opzionale | Mockup in Fase 3, varianti di interfaccia, sistema di componenti. | Inclusi o open source. |
 | Test e debug | **Vitest**, **Playwright**, Testing Library; Claude in Chrome; `/run`, `/verify`, `/debug`, `/diagnosing-bugs`; Lighthouse, axe DevTools | Piramide dei test, test manuale assistito, diagnosi dei bug, accessibilità. | Open source o inclusi. |
 | Deploy e hosting | **Vercel**, **GitHub Actions**, registrar (Cloudflare, Namecheap), Expo EAS per il mobile | Anteprime per pull request, produzione, CI/CD, dominio. | Vercel Hobby gratis solo non commerciale; Pro 20 USD per utente al mese. GitHub Actions: 2.000 minuti al mese sui repository privati (Free). |
 | Monitoring e analytics | **Sentry**, **PostHog**, Vercel Analytics e Speed Insights, UptimeRobot o Better Stack | Errori, funnel, registrazioni di sessione, feature flag, prestazioni, disponibilità. | Sentry Developer: 1 utente, 5.000 errori al mese. PostHog gratis ogni mese: 1 milione di eventi, 5.000 registrazioni, 1 milione di richieste di flag, 100.000 eccezioni. |
@@ -2766,6 +2785,134 @@ Lo strumento giusto per ogni funzione, con il ruolo nel playbook e i costi verif
 
 `/setup-matt-pocock-skills` → `/wayfinder` → `/to-spec` → `/to-tickets` → [`/implement` + `/tdd` + `code-review`] × N → `/triage`\
 con `/handoff` tra una sessione e l'altra, e `/diagnosing-bugs` e `/improve-codebase-architecture` quando servono
+
+## Toolkit · Skill di design e 3D
+
+Le skill di Matt Pocock coprono l'ingegneria: decidono, specificano, costruiscono e revisionano. Non insegnano a Claude a fare un prodotto bello da vedere e chiaro da leggere. Senza una guida, un'interfaccia costruita con l'IA tende a somigliare a tutte le altre. Le skill di questa pagina colmano il vuoto. Nessuna è inclusa in Claude Code: vanno installate.
+
+### Cosa installare
+
+| Set | Cosa aggiunge | A chi serve | Pubblicato da |
+|---|---|---|---|
+| Skill di Matt Pocock ★ | Il metodo di ingegneria usato in ogni fase. | A ogni progetto (Fase 0, sezione 0.6). | Matt Pocock, licenza MIT |
+| `frontend-design` ★ | Una direzione visiva prima del codice: palette, tipografia, layout, con scelte precise invece di quelle predefinite. | A ogni prodotto con un'interfaccia. | Anthropic, marketplace ufficiale |
+| `design` ★ | Sette skill: critica del design, design system, testi dell'interfaccia, revisione di accessibilità, passaggio agli sviluppatori, ricerca utenti, sintesi della ricerca. | A ogni prodotto con un'interfaccia. | Anthropic, marketplace `knowledge-work-plugins` |
+| `web-design-guidelines` ★ | Una revisione del codice dell'interfaccia rispetto alle linee guida di Vercel, con i problemi indicati come `file:riga`. | A ogni sito o web app. | Vercel, licenza MIT (circa 36.500 stelle) |
+| `threejs-skills` | 18 skill su three.js: scene, geometrie, materiali, luci, caricamento dei modelli, shader, prestazioni, React Three Fiber. | Solo ai prodotti con 3D nel browser. | CloudAI-X (community), licenza MIT (circa 5.800 stelle) |
+| `threejs-devtools-mcp` | Un server MCP con cui Claude ispeziona la scena 3D in esecuzione, prova modifiche dal vivo e trova cosa la rallenta. | Solo ai prodotti con 3D, quando esiste già una scena. | Dmitriy Golub (community), licenza MIT (circa 160 stelle) |
+| `figma` | Legge design, componenti e variabili dai file Figma. | Solo se i tuoi design sono in Figma. | Figma, marketplace ufficiale |
+| `algorithmic-art`, `canvas-design` | Arte generativa in codice; poster e grafiche statiche in PNG o PDF. | Solo se ti servono immagini originali. | Anthropic, repository `anthropics/skills` |
+
+★ = set consigliato. Stelle su GitHub come mostrate il 28 dicembre 2026.
+
+### Installa il set consigliato
+
+Una volta per PC, i due plugin (i comandi di questa pagina sono gli stessi su Windows, macOS e Linux):
+
+**PowerShell · plugin di design**
+```powershell
+claude plugin install frontend-design@claude-plugins-official
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins
+```
+
+In ogni progetto con un'interfaccia web, dalla cartella del progetto:
+
+**PowerShell · revisione dell'interfaccia web**
+```powershell
+npx skills@latest add vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code
+```
+
+Questo comando copia la skill in `.claude/skills/`: fai il commit della cartella, così la ritrovi in ogni clone e nelle sessioni cloud. Poi apri una nuova sessione, oppure scrivi `/reload-plugins` e `/reload-skills` in quella aperta, e controlla con `/skills`.
+
+### Installa il set 3D, solo nei progetti che lo richiedono
+
+**PowerShell · skill three.js e ispettore della scena**
+```powershell
+npx skills@latest add cloudai-x/threejs-skills --agent claude-code
+claude mcp add threejs-devtools-mcp -- npx -y threejs-devtools-mcp
+```
+
+Esegui entrambi dalla cartella del progetto. L'ispettore lavora su un'app in esecuzione: avvia `npm run dev`, poi chiedi «show me the scene tree» oppure «why is my model invisible?». Apre una propria scheda del browser, che deve restare aperta. Controlla il collegamento con `/mcp`.
+
+### Set opzionali
+
+**PowerShell · Figma e immagini originali**
+```powershell
+claude plugin install figma@claude-plugins-official
+npx skills@latest add anthropics/skills --skill algorithmic-art canvas-design --agent claude-code
+```
+
+La prima volta Figma ti chiede di accedere: scrivi `/mcp` e segui il link.
+
+> [!CAUTION]
+> **Prima di installare qualsiasi skill o plugin**
+>
+> - **Può agire sul tuo computer.** La documentazione di Claude Code avverte che i plugin possono eseguire codice con accesso ai tuoi file e alla shell, e che Anthropic non può verificare il contenuto di quelli di terze parti. Le skill sono istruzioni che Claude segue con i tuoi permessi.
+> - **I set della community meritano prima un'occhiata.** `threejs-skills` e `threejs-devtools-mcp` non sono pubblicati da Anthropic, né dal progetto three.js. Apri il repository e leggi i file `SKILL.md` prima di installarli.
+> - **Aggiorna di proposito.** Le skill copiate con `npx` restano come sono finché non esegui `npx skills@latest update`: leggi le differenze prima di farne il commit.
+
+### Quando usare ciascuna
+
+| Skill | A cosa serve | Quando nel playbook | Fase |
+|---|---|---|---|
+| `frontend-design` | Sceglie una direzione visiva, poi costruisce la pagina. Claude la usa anche da solo quando chiedi un'interfaccia. | Mockup e prototipi; la prima schermata di ogni nuova area. | F3, F5 |
+| `/design:design-system` | Verifica, documenta o estende colori, caratteri, spaziature e componenti. | Prima della prima build phase di interfaccia, poi quando le schermate iniziano a divergere. | F3, F5 |
+| `/design:design-critique` | Un parere strutturato su usabilità, gerarchia e coerenza, da uno screenshot o da un link Figma. | Prima del gate G3 e sulle schermate finite. | F3, F5 |
+| `/design:ux-copy` | Pulsanti, messaggi di errore, stati vuoti. | Ogni fase con schermate nuove. | F5 |
+| `/web-design-guidelines` | Controlla i file dell'interfaccia rispetto a un elenco fisso di regole. | Passo 4 del build loop, accanto alla code review. | F5 |
+| `/design:accessibility-review` | Una verifica WCAG 2.1 AA: contrasto, tastiera, aree di tocco, screen reader. | Sulle schermate chiave, e su tutto il prodotto prima del lancio. | F5, F6 |
+| `/design:user-research`, `/design:research-synthesis` | Piani di intervista; temi e raccomandazioni da interviste, sondaggi e feedback. | Discovery; feedback dopo il lancio. | F2, F8 |
+| `/design:design-handoff` | Le specifiche per chi scriverà il codice. | Solo se l'interfaccia la costruisce qualcun altro. | F3 |
+| `threejs-*` | Istruzioni aggiornate su three.js. Claude sceglie quella giusta in base alla richiesta. | Build phase con una scena 3D. | F5 |
+
+> [!NOTE]
+> **Come si scrivono i nomi**
+>
+> Le skill di un plugin portano il suo prefisso, per esempio `/design:design-critique`. Non confondere il plugin `design` con `/design`, la skill inclusa in Claude Code che disegna i mockup: sono due cose diverse e funzionano bene insieme. Le skill copiate nel progetto non hanno prefisso: `/web-design-guidelines`.
+
+### Una sequenza che funziona per una nuova interfaccia
+
+1. Decidi l'aspetto prima del codice. Usa `/design` per i mockup, oppure questo prompt:
+
+```text
+Use the frontend-design skill. Read docs/02-product-spec.md (UI/UX section).
+Propose two clearly different visual directions for the home screen: palette,
+typography, layout and the one element people will remember. Explain why each
+one fits our users. Do not write code until I choose.
+```
+
+2. Trasforma la direzione scelta in regole: `/design:design-system` per definire colori, caratteri, spaziature e componenti, salvati in `docs/`.
+3. Costruisci una schermata alla volta nel build loop, partendo da quelle regole.
+4. Rivedi ogni schermata finita su desktop e mobile: `/web-design-guidelines` sui file modificati, `/design:design-critique` su uno screenshot.
+5. Prima del lancio esegui `/design:accessibility-review` sui percorsi principali.
+
+Cosa è giusto lo decidi tu. Queste skill ti danno alternative e trovano problemi; non conoscono i tuoi clienti.
+
+### Il 3D vale la pena?
+
+Il 3D costa tempo di caricamento, batteria e manutenzione. Usalo quando spiega qualcosa che un'immagine non può spiegare: un prodotto da ruotare, uno spazio da percorrere, un processo che si costruisce passo dopo passo. Se è solo decorazione, basta un'immagine fissa.
+
+La homepage di questo sito è un esempio funzionante, con il codice aperto. Segue quattro regole, da copiare nella tua issue come criteri di accettazione:
+
+- La pagina è completa anche senza la scena: la sostituiscono immagini fisse quando mancano la scheda grafica o WebGL.
+- three.js si carica dopo il resto della pagina, e solo nella pagina che lo usa (qui, circa 135 KB compressi).
+- Con il *movimento ridotto* attivo nel sistema operativo, non si anima nulla.
+- La scena viene ridisegnata solo mentre qualcosa si muove.
+
+Prova su un vero telefono di fascia media, non solo sul tuo computer.
+
+### Cosa evitare
+
+- **Installare tutto.** Il nome e la descrizione di ogni skill occupano contesto in ogni sessione. Tieni il set 3D nei progetti che lo usano ed esegui `/skill-doctor` per vedere quanto costa ciascuna skill.
+- **Due guide per lo stesso lavoro.** Impeccable (`pbakaus/impeccable`, licenza Apache 2.0, circa 132.000 stelle) è un'alternativa molto diffusa a `frontend-design`: 24 comandi, più un controllo automatico dopo ogni modifica a un file di interfaccia. Scegli una delle due, o riceverai consigli in contrasto.
+- **La stessa skill due volte.** Anche il plugin `example-skills` di Anthropic contiene `frontend-design`: per questo il comando qui sopra installa solo le due skill che servono.
+- **Vecchie guide che citano `claude-plugins-community`.** Il suo README dice che il repository è deprecato e verrà eliminato. Cerca i plugin nel marketplace ufficiale o su claude.ai/plugins.
+
+> [!NOTE]
+> **Connettori che chiedono di accedere**
+>
+> Il plugin `design` elenca anche i connettori per Slack, Figma, Linear, Asana, Atlassian, Notion e Intercom. In `/mcp` compaiono come non collegati. Puoi ignorarli: le skill funzionano con uno screenshot o una descrizione. Collega solo i servizi che usi.
 
 ## Toolkit · Comandi di Claude Code e integrazioni
 
@@ -2842,6 +2989,7 @@ con `/handoff` tra una sessione e l'altra, e `/diagnosing-bugs` e `/improve-code
 | Claude in Chrome | Claude usa il tuo browser: apre l'app, clicca, legge la console. | `/chrome` o `claude --chrome`; estensione Chrome. |
 | Playwright | Test E2E automatici nel browser. | Installato in BP-01 come dipendenza di sviluppo. |
 | Skill per agenti di Supabase | Linee guida di sviluppo e sicurezza Supabase per l'agente. | `npx skills add supabase/agent-skills` |
+| Skill di design e 3D | Direzione visiva, revisione dell'interfaccia, accessibilità, three.js. | Comandi in [Skill di design e 3D](#toolkit--skill-di-design-e-3d). |
 
 > [!WARNING]
 > **Limiti che dipendono dall'ambiente**
@@ -2868,6 +3016,7 @@ Da stampare o copiare in `docs/STATUS.md` all'inizio di ogni progetto. Ogni bloc
 - [ ] `gh auth login` completato.
 - [ ] Plugin `mattpocock-skills` installato; `/skills` lo mostra.
 - [ ] Riga di stato con contesto; `/autocompact 200k`.
+- [ ] Se il prodotto ha un'interfaccia: plugin `frontend-design` e `design` installati.
 
 ##### F0 · Setup (ogni progetto)
 
@@ -2876,6 +3025,7 @@ Da stampare o copiare in `docs/STATUS.md` all'inizio di ogni progetto. Ogni bloc
 - [ ] Repository privato creato e pubblicato.
 - [ ] `/setup-matt-pocock-skills`: GitHub, label di default, single-context.
 - [ ] Label `build-phase` e `tech-debt`.
+- [ ] Sito o web app: skill `web-design-guidelines` nel progetto; skill three.js solo se serve il 3D.
 
 ##### F1 · Spec preliminare
 
@@ -2962,6 +3112,7 @@ Da stampare o copiare in `docs/STATUS.md` all'inizio di ogni progetto. Ogni bloc
 | **F0** | Installa (una volta) | `winget install --id Git.Git -e · ... GitHub.cli · OpenJS.NodeJS.LTS · Microsoft.VisualStudioCode; irm https://claude.ai/install.ps1 \| iex` | `claude --version` ok |
 |  | Collega GitHub | `gh auth login` | gh auth status |
 |  | Skill (una volta) | `claude plugin install mattpocock-skills@claude-plugins-official` | /skills |
+|  | Skill di design (una volta, se c'è un'interfaccia) | `claude plugin install frontend-design@claude-plugins-official · claude plugin marketplace add anthropics/knowledge-work-plugins · claude plugin install design@knowledge-work-plugins` | /skills |
 |  | Contesto (una volta) | `/statusline show model, branch and context % · /autocompact 200k` | riga di stato |
 |  | Nuovo progetto | `mkdir C:\dev\<nome> · cd · git init · claude · prompt di scaffolding (0.7)` | CLAUDE.md, docs/ |
 |  | Pubblica | `git add -A · git commit -m "chore: project scaffold" · gh repo create <nome> --private --source=. --remote=origin --push` | repo privato |
@@ -3068,7 +3219,7 @@ I termini tecnici del playbook in una riga. Le note numerate li spiegano più a 
 
 ## Appendice B · Fonti e data di verifica
 
-Tutte le fonti sono state consultate l'11–12 novembre 2026. Le pagine prezzi e la documentazione cambiano spesso: ricontrolla prima di acquistare o se un comando non risponde come descritto.
+Tutte le fonti sono state consultate l'11–12 novembre 2026, tranne quelle sulle skill di design e 3D, consultate il 28 dicembre 2026. Le pagine prezzi e la documentazione cambiano spesso: ricontrolla prima di acquistare o se un comando non risponde come descritto.
 
 | Fonte | Usata per |
 |---|---|
@@ -3079,6 +3230,14 @@ Tutte le fonti sono state consultate l'11–12 novembre 2026. Le pagine prezzi e
 | `skills/engineering/to-spec/SKILL.md`, `to-tickets/SKILL.md`, `implement/SKILL.md`, `setup-matt-pocock-skills/SKILL.md` | Sezioni della spec, fette verticali, approvazione prima della pubblicazione, disciplina di implementazione, label di triage. |
 | AI Hero, pagina «The /wayfinder Skill»<br><https://www.aihero.dev/skills-wayfinder> | Quando usare `/wayfinder` rispetto a `/grill-with-docs`; problemi noti e mitigazioni. |
 | AI Hero, indice e changelog delle skill<br><https://www.aihero.dev/skills.md> | Versioni 1.1 (luglio 2026), 1.2 (agosto 2026), 1.3 (ottobre 2026) e rinomine. |
+| **Skill di design e 3D** |  |
+| Marketplace di Anthropic<br><https://github.com/anthropics/claude-plugins-official> e <https://github.com/anthropics/knowledge-work-plugins> | Plugin `frontend-design`, `figma` e `design`: contenuto e installazione. |
+| Repository `anthropics/skills`<br><https://github.com/anthropics/skills> | `algorithmic-art`, `canvas-design`; contenuto del plugin `example-skills`. |
+| Repository `vercel-labs/agent-skills`<br><https://github.com/vercel-labs/agent-skills> | `web-design-guidelines`: cosa controlla, installazione. |
+| Repository `CloudAI-X/threejs-skills`<br><https://github.com/CloudAI-X/threejs-skills> | Le 18 skill three.js, installazione. |
+| Repository `threejs-devtools-mcp`<br><https://github.com/DmitriyGolub/threejs-devtools-mcp> | Cosa fa l'ispettore della scena, installazione. |
+| Repository `pbakaus/impeccable`<br><https://github.com/pbakaus/impeccable> | L'alternativa a `frontend-design`: comandi e controllo automatico. |
+| Discover plugins e Plugin security<br><https://code.claude.com/docs/en/discover-plugins> e <https://code.claude.com/docs/en/plugins/security> | Installazione dei plugin, `/reload-plugins`, avviso sui plugin di terze parti. |
 | **Claude Code (documentazione ufficiale)** |  |
 | Quickstart<br><https://code.claude.com/docs/en/quickstart> | Installazione per Windows, macOS e Linux; account; comandi essenziali. |
 | Commands<br><https://code.claude.com/docs/en/commands> | Comandi nativi e skill incluse, alias, requisiti. |
@@ -3098,4 +3257,4 @@ Tutte le fonti sono state consultate l'11–12 novembre 2026. Le pagine prezzi e
 > [!NOTE]
 > **Come mantenere aggiornato il playbook**
 >
-> Una volta al trimestre: (1) confronta l'elenco delle skill con il README di `mattpocock/skills` e leggi il changelog su aihero.dev; (2) scorri `/release-notes` in Claude Code; (3) ricontrolla le pagine prezzi; (4) aggiorna template e quick reference. Puoi chiedere a Claude di farlo per te con un'attività pianificata.
+> Una volta al trimestre: (1) confronta l'elenco delle skill con il README di `mattpocock/skills` e leggi il changelog su aihero.dev, poi controlla che le skill di design e 3D siano ancora mantenute; (2) scorri `/release-notes` in Claude Code; (3) ricontrolla le pagine prezzi; (4) aggiorna template e quick reference. Puoi chiedere a Claude di farlo per te con un'attività pianificata.
