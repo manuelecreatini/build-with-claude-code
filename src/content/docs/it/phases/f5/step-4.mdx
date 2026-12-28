@@ -3,7 +3,7 @@
 title: "Passo 4 — Review e test"
 description: "I test non sono opzionali per le funzionalità critiche. Ogni fase si chiude solo con tutti i controlli verdi."
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L1241
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L1261
 phase: F5
 ---
 
@@ -56,6 +56,7 @@ Una <Term id="regressione">regressione</Term>[^33] si scopre eseguendo *tutta* l
 - `/code-review` <Role as="bundled" />: cerca bug di correttezza nelle differenze correnti; accetta un livello di effort e `--fix` per applicare le correzioni. Il livello `ultra` avvia una review multi-agente in cloud (3 esecuzioni gratuite con Pro e Max, poi a crediti).
 - `/simplify` <Role as="bundled" />: quattro agenti in parallelo cercano semplificazioni e riuso; non cerca bug.
 - `/security-review` <Role as="builtin" />: analizza le modifiche del <Term id="branch">branch</Term> rispetto al branch principale del remote alla ricerca di vulnerabilità. Obbligatoria nelle fasi che toccano login, permessi, pagamenti o dati personali.
+- `/web-design-guidelines` e `/design:accessibility-review` <Role as="integration" />: nelle fasi che cambiano l'interfaccia, la prima controlla il codice rispetto a un elenco di regole, la seconda verifica contrasto, tastiera e screen reader. Vanno installate: vedi [Skill di design e 3D](/it/toolkit/design-skills/). Se la fase aggiunge animazioni, chiedi anche gli screenshot descritti in [Skill per il movimento e MCP di design](/it/toolkit/motion-and-media/).
 
 ## Test manuale
 

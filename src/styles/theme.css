@@ -1,5 +1,5 @@
 /*
- * "Workbench" theme: neutral greys, one teal accent, three role colors.
+ * "Workbench" theme: white pages, one deep teal field that carries the 3D bench, three role colors.
  * Maps Starlight's variables onto the design tokens. Starlight's defaults live in a cascade layer,
  * so these unlayered rules win; dark is set on :root and light on [data-theme='light'], the same
  * way Starlight does it, so both explicit and system themes work.
@@ -15,16 +15,16 @@
   --sl-content-width: 46rem;
 
   /* Dark (Starlight's default branch) */
-  --bcc-bg: #0e1013;
-  --bcc-surface: #161a1f;
-  --bcc-ink: #eceef1;
-  --bcc-text: #d3d7dd;
-  --bcc-muted: #a0a7b2;
-  --bcc-line: #2a2f37;
-  --bcc-code: #1f242b;
+  --bcc-bg: #0b1413;
+  --bcc-surface: #111d1b;
+  --bcc-ink: #f1f5f3;
+  --bcc-text: #d2dcd9;
+  --bcc-muted: #9db0ac;
+  --bcc-line: #24352f;
+  --bcc-code: #182724;
   --bcc-accent: #4fd1be;
   --bcc-accent-soft: #12302c;
-  --bcc-on-accent: #0e1013;
+  --bcc-on-accent: #0b1413;
   --bcc-you: #8faeff;
   --bcc-you-soft: #1a2440;
   --bcc-gate: #f7a05a;
@@ -41,14 +41,25 @@
   --bcc-shadow-lg: 0 24px 64px rgb(0 0 0 / 0.55);
   --bcc-scrim: rgb(0 0 0 / 0.6);
 
+  /* The field: the ground of the homepage journey and of phase headers. Same hue in both themes,
+     because the pictures of the bench (public/scene) are drawn for it. */
+  --bcc-field: #0a4640;
+  --bcc-on-field: #ffffff;
+  --bcc-on-field-muted: #bfe0d9;
+  --bcc-field-line: rgb(255 255 255 / 0.2);
+  --bcc-field-gate: #ffc699;
+  --bcc-paper: #f6f3e9;
+  --bcc-paper-ink: #0c1f1d;
+  --bcc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
   --sl-color-white: var(--bcc-ink);
-  --sl-color-gray-1: #dfe2e7;
+  --sl-color-gray-1: #e2e9e7;
   --sl-color-gray-2: var(--bcc-text);
   --sl-color-gray-3: var(--bcc-muted);
-  --sl-color-gray-4: #6b727e;
+  --sl-color-gray-4: #667a75;
   --sl-color-gray-5: var(--bcc-line);
   --sl-color-gray-6: var(--bcc-surface);
-  --sl-color-gray-7: #13161a;
+  --sl-color-gray-7: #0e1917;
   --sl-color-black: var(--bcc-bg);
 
   --sl-color-accent-low: var(--bcc-accent-soft);
@@ -69,15 +80,15 @@
 }
 
 :root[data-theme='light'] {
-  --bcc-bg: #f6f7f8;
+  --bcc-bg: #ffffff;
   --bcc-surface: #ffffff;
-  --bcc-ink: #14161b;
-  --bcc-text: #262a31;
-  --bcc-muted: #555b66;
-  --bcc-line: #e2e4e8;
-  --bcc-code: #eef0f2;
+  --bcc-ink: #0c1f1d;
+  --bcc-text: #253532;
+  --bcc-muted: #51635f;
+  --bcc-line: #d9e2df;
+  --bcc-code: #eef3f1;
   --bcc-accent: #0a6b63;
-  --bcc-accent-soft: #e2f1ee;
+  --bcc-accent-soft: #dcf3ed;
   --bcc-on-accent: #ffffff;
   --bcc-you: #2b57c8;
   --bcc-you-soft: #e8eefc;
@@ -87,15 +98,16 @@
   --bcc-warn: #8a6100;
   --bcc-hot: #b3470d;
   --bcc-danger: #b42318;
-  --bcc-shadow: 0 1px 2px rgb(20 22 27 / 0.08);
-  --bcc-shadow-lg: 0 24px 64px rgb(20 22 27 / 0.22);
-  --bcc-scrim: rgb(20 22 27 / 0.45);
+  --bcc-shadow: 0 1px 2px rgb(12 31 29 / 0.08);
+  --bcc-shadow-lg: 0 24px 64px rgb(12 31 29 / 0.22);
+  --bcc-scrim: rgb(12 31 29 / 0.5);
+  --bcc-field: #0b5f58;
 
-  --sl-color-gray-1: #1f2228;
+  --sl-color-gray-1: #17302d;
   --sl-color-gray-3: var(--bcc-muted);
-  --sl-color-gray-4: #8a909a;
+  --sl-color-gray-4: #84948f;
   --sl-color-gray-6: var(--bcc-code);
-  --sl-color-gray-7: #fafbfb;
+  --sl-color-gray-7: #f7faf9;
   --sl-color-black: var(--bcc-surface);
   --sl-color-accent-high: #064d47;
   --sl-color-bg-nav: var(--bcc-surface);
@@ -190,8 +202,8 @@ h1 {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--bcc-ink);
-  color: var(--bcc-bg);
+  background: var(--bcc-field);
+  color: var(--bcc-on-field);
   font-family: var(--__sl-font-mono);
   font-size: 13px;
   font-weight: 500;

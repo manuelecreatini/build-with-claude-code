@@ -31,6 +31,7 @@ export interface OgCard {
   text: string;
   /** Current phase 0–8, or null when the page is not part of a phase. */
   phase: number | null;
+  home: boolean;
 }
 
 /** Image path for a docs entry id, e.g. "it/phases/f0-setup" → "/og/it/phases/f0-setup.png". */
@@ -67,6 +68,7 @@ export function ogCard({ id, title, description = '', phase }: OgInput): OgCard 
     title: clip(title.replace(/^(?:Phase|Fase)\s+\d+\s*·\s*/, ''), 70),
     text: clip(description, 150),
     phase: n,
+    home,
   };
 }
 
@@ -77,17 +79,26 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown): No
 });
 
 const C = {
-  bg: '#F6F7F8',
-  ink: '#14161B',
-  muted: '#555B66',
-  line: '#E2E4E8',
-  accent: '#0A6B63',
-  done: '#7FB8B1',
+  bg: '#0B5F58',
+  ink: '#FFFFFF',
+  muted: '#BFE0D9',
+  line: 'rgba(255, 255, 255, 0.22)',
+  accent: '#FFC699',
+  done: '#8FE3D0',
+  paper: '#F6F3E9',
+  paperInk: '#0C1F1D',
 };
 
-/** The satori element tree for a card. */
-export function ogTree(card: OgCard): Node {
-  const titleSize = card.title.length > 44 ? 62 : 76;
+/** Which picture of the workbench (public/scene) a card shows: its phase, the finished product on
+ *  the homepage, none elsewhere. */
+export function ogScene(card: OgCard): string | null {
+  if (card.phase !== null) return `f${card.phase}`;
+  return card.home ? 'goal' : null;
+}
+
+/** The satori element tree for a card. `scene` is the picture from ogScene() as a data URI. */
+export function ogTree(card: OgCard, scene?: string): Node {
+  const titleSize = scene ? (card.title.length > 24 ? 54 : 68) : card.title.length > 44 ? 62 : 76;
   const logo = h(
     'div',
     {
@@ -97,8 +108,8 @@ export function ogTree(card: OgCard): Node {
       width: 48,
       height: 48,
       borderRadius: 12,
-      background: C.ink,
-      color: C.bg,
+      background: C.paper,
+      color: C.paperInk,
       fontFamily: 'Space Grotesk',
       fontSize: 22,
       fontWeight: 700,
@@ -111,7 +122,6 @@ export function ogTree(card: OgCard): Node {
       display: 'flex',
       padding: '8px 20px',
       borderRadius: 999,
-      background: '#FFFFFF',
       border: `1px solid ${C.line}`,
       fontSize: 18,
       fontWeight: 600,
@@ -126,7 +136,7 @@ export function ogTree(card: OgCard): Node {
     ]),
     card.section ? pill : h('div', { display: 'flex' }, ''),
   ]);
-  const body = h('div', { display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 1000 }, [
+  const body = h('div', { display: 'flex', flexDirection: 'column', gap: 20, maxWidth: scene ? 500 : 1000 }, [
     ...(card.kicker
       ? [
           h(
@@ -135,9 +145,7 @@ export function ogTree(card: OgCard): Node {
               fontFamily: 'Space Grotesk',
               fontWeight: 500,
               fontSize: 22,
-              letterSpacing: 2,
               color: C.accent,
-              textTransform: 'uppercase',
             },
             card.kicker,
           ),
@@ -155,7 +163,7 @@ export function ogTree(card: OgCard): Node {
       },
       card.title,
     ),
-    ...(card.text ? [h('div', { fontSize: 28, lineHeight: 1.4, color: C.muted }, card.text)] : []),
+    ...(card.text ? [h('div', { fontSize: scene ? 24 : 28, lineHeight: 1.4, color: C.muted }, card.text)] : []),
   ]);
   const bars = h(
     'div',
@@ -172,16 +180,22 @@ export function ogTree(card: OgCard): Node {
   );
   const footer = h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
     bars,
-    h(
-      'div',
-      { fontSize: 18, color: C.muted },
-      card.locale === 'it' ? 'Playbook open source · EN / IT' : 'Open-source playbook · EN / IT',
-    ),
+    // The picture reaches this corner, so cards that have one leave it empty.
+    ...(scene
+      ? []
+      : [
+          h(
+            'div',
+            { fontSize: 18, color: C.muted },
+            card.locale === 'it' ? 'Playbook open source · EN / IT' : 'Open-source playbook · EN / IT',
+          ),
+        ]),
   ]);
   return h(
     'div',
     {
       display: 'flex',
+      position: 'relative',
       flexDirection: 'column',
       justifyContent: 'space-between',
       boxSizing: 'border-box',
@@ -191,6 +205,18 @@ export function ogTree(card: OgCard): Node {
       backgroundColor: C.bg,
       fontFamily: 'Inter',
     },
-    [header, body, footer],
+    [
+      ...(scene
+        ? [
+            {
+              type: 'img',
+              props: { src: scene, width: 682, height: 560, style: { position: 'absolute', right: -30, top: 62 } },
+            },
+          ]
+        : []),
+      header,
+      body,
+      footer,
+    ],
   );
 }

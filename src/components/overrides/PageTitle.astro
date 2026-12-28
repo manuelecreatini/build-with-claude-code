@@ -1,7 +1,8 @@
 ---
 /**
  * Page title with a phase header: on pages that belong to a phase (frontmatter `phase: F0`…`F8`)
- * it adds a "Phase N of 8" kicker and a rail of nine links, one per phase.
+ * the title sits on the teal field with the workbench as it looks in that phase
+ * (public/scene/fN.webp), a "Phase N of 8" kicker and a rail of nine links, one per phase.
  * The "Phase N · " prefix is dropped from the visible heading there, since the kicker says it.
  */
 import { getCollection } from 'astro:content';
@@ -50,6 +51,7 @@ if (n >= 0) {
           </ol>
         </nav>
       )}
+      <img class="bcc-phasehead__scene" src={`/scene/f${n}.webp`} width="1120" height="920" alt="" />
     </div>
   ) : (
     <h1 id="_top">{title}</h1>
@@ -64,25 +66,52 @@ if (n >= 0) {
     font-weight: 700;
     color: var(--sl-color-white);
   }
+  /* The panel around the title becomes the field, edge to edge. */
+  :global(.content-panel:has(.bcc-phasehead)) {
+    padding-block: 0;
+    background: var(--bcc-field);
+    overflow: clip;
+  }
+  .bcc-phasehead {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 17rem;
+    padding-block: 2rem;
+  }
+  .bcc-phasehead > :not(img) {
+    position: relative;
+    z-index: 1;
+    max-width: 23rem;
+  }
   .bcc-phasehead h1 {
     margin-top: 0.35rem;
+    color: var(--bcc-on-field);
+    text-wrap: balance;
   }
   .bcc-phasehead__kicker {
-    margin: 1rem 0 0;
-    color: var(--bcc-accent);
-    font-family: var(--__sl-font-mono);
-    font-size: var(--sl-text-xs);
+    margin: 0;
+    color: var(--bcc-on-field-muted);
+    font-size: var(--sl-text-sm);
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  }
+  .bcc-phasehead__scene {
+    position: absolute;
+    inset-inline-end: -3.5rem;
+    top: 50%;
+    width: 25.5rem;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%);
   }
   .bcc-rail ol {
     display: flex;
     gap: 4px;
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
-    max-width: 22rem;
+    max-width: 20rem;
   }
   .bcc-rail li {
     flex: 1;
@@ -90,26 +119,37 @@ if (n >= 0) {
   }
   .bcc-rail a {
     display: block;
-    padding-block: 8px; /* taller hit area than the visible bar */
+    padding-block: 10px; /* taller hit area than the visible bar */
+    outline-color: var(--bcc-on-field);
   }
   .bcc-rail a::before {
     content: '';
     display: block;
     height: 5px;
     border-radius: 3px;
-    background: var(--bcc-line);
+    background: var(--bcc-field-line);
     transition: background-color 0.15s;
   }
   .bcc-rail [data-state='done'] a::before {
-    background: color-mix(in srgb, var(--bcc-accent) 45%, var(--bcc-line));
+    background: #8fe3d0;
   }
   .bcc-rail [data-state='current'] a::before {
-    background: var(--bcc-accent);
+    background: var(--bcc-field-gate);
   }
   .bcc-rail a:hover::before {
-    background: var(--bcc-muted);
+    background: var(--bcc-on-field);
   }
-  .bcc-rail [data-state='current'] a:hover::before {
-    background: var(--bcc-accent);
+  @media (max-width: 50rem) {
+    .bcc-phasehead {
+      min-height: 0;
+      padding-block: 1.25rem 1.5rem;
+    }
+    .bcc-phasehead__scene {
+      position: static;
+      order: -1;
+      width: min(100%, 17rem);
+      margin: -0.75rem auto 0;
+      transform: none;
+    }
   }
 </style>

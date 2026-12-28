@@ -24,6 +24,10 @@
         {
           "id": "s0-4",
           "text": "Riga di stato con contesto; `/autocompact 200k`."
+        },
+        {
+          "id": "s0-5",
+          "text": "Se il prodotto ha un'interfaccia: plugin `frontend-design` e `design` installati."
         }
       ]
     },
@@ -51,6 +55,14 @@
         {
           "id": "s1-4",
           "text": "Label `build-phase` e `tech-debt`."
+        },
+        {
+          "id": "s1-5",
+          "text": "Sito o web app: skill `web-design-guidelines` nel progetto; skill three.js solo se serve il 3D."
+        },
+        {
+          "id": "s1-6",
+          "text": "Animazioni legate allo scroll: `gsap-skills` nel progetto; solo gli MCP di design che userai, con un limite di spesa."
         }
       ]
     },
@@ -144,6 +156,10 @@
         {
           "id": "s4-5",
           "text": "**G3** spec v1.0 approvata; commit."
+        },
+        {
+          "id": "s4-6",
+          "text": "Se il prodotto ha un'interfaccia: `DESIGN.md` scritto, controllato e citato in `CLAUDE.md`."
         }
       ]
     },

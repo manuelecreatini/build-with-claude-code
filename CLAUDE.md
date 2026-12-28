@@ -17,6 +17,7 @@ An open-source, bilingual (English default, Italian) interactive playbook that g
 - `npm test` — Vitest unit tests (`tests/unit`)
 - `npm run test:e2e` — Playwright smoke tests (`tests/e2e`)
 - `npm run audit:content` — compares heading/template/checklist/glossary counts between the source playbook and the generated pages
+- `npm run render:stills` — re-renders `public/scene/*.webp` from the 3D scene (run it after editing `src/scene/bench.ts`; `CHROMIUM_PATH` picks the browser)
 
 ## Layout
 
@@ -25,6 +26,7 @@ An open-source, bilingual (English default, Italian) interactive playbook that g
 - `src/content/docs/` — pages (MDX). Every page has `title`, `description` and `lastVerified` frontmatter.
 - `src/data/` — templates, glossary, checklist, quizzes (typed TS modules, one export per locale).
 - `src/components/` — Astro components used inside MDX (`Role`, `GateCard`, `UnderTheHood`, `WhyThisStep`, `Term`, `LastVerified`).
+- `src/scene/` — the homepage's three.js workbench (`bench.ts`) and its scroll driver (`journey.ts`). Homepage only; `public/scene/` holds the still pictures used as fallback, in phase headers and on social cards.
 - `src/islands/` — React tools (Wizard, Tracker, TemplateBuilder, BuildLoop, ContextMeter, Quiz, Coach).
 - `scripts/` — one-off migration and audit scripts.
 

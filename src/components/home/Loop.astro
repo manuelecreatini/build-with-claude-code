@@ -1,0 +1,19 @@
+---
+/** The eight steps of one build phase, coloured by who acts. Links to each step's page. */
+import Role from '../Role.astro';
+import { LOOP } from '~/data/path';
+import { localeFrom } from '~/lib/i18n';
+import { pathFor } from '~/lib/paths';
+
+const locale = localeFrom(Astro.currentLocale);
+---
+<ol class="bcc-loop not-content">
+  {LOOP[locale].map((step, i) => (
+    <li data-role={step.as}>
+      <a href={pathFor(locale, `phases/f5/step-${i + 1}`)}>
+        <Role as={step.as} n={step.gate} />
+        <span>{step.title}</span>
+      </a>
+    </li>
+  ))}
+</ol>

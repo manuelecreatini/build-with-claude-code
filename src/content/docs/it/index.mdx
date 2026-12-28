@@ -8,8 +8,6 @@ head:
   - tag: title
     content: Build with Claude Code · Un playbook interattivo
 hero:
-  image:
-    html: '<div class="bcc-hero-card" aria-hidden="true"><div class="bcc-hero-card__bar"><i></i><i></i><i></i><b>Fase 5 · build loop</b></div><ol><li data-s="done">Avvia la build phase<kbd>G5</kbd></li><li data-s="done">Implementa con i test</li><li data-s="now">Review e test<kbd>/code-review</kbd></li><li data-s="todo">Aggiorna la documentazione</li><li data-s="gate">Chiudi la fase<kbd>G6</kbd></li></ol></div>'
   tagline: Un sistema ripetibile per portare qualsiasi prodotto digitale dall'idea alla produzione usando Claude, spiegato passo per passo perché tu sappia cosa succede e perché.
   actions:
     - text: Inizia qui
@@ -20,69 +18,50 @@ hero:
       variant: minimal
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-import PhaseTiles from '~/components/home/PhaseTiles.astro';
-import Stat from '~/components/home/Stat.astro';
-import Role from '~/components/Role.astro';
+import LinkList from '~/components/home/LinkList.astro';
+import Loop from '~/components/home/Loop.astro';
+import TemplateSheet from '~/components/home/TemplateSheet.astro';
 
-## Cosa contiene
+{/* The hero and the nine phases come from src/components/home/Journey.astro and src/data/path.ts. */}
 
-<div class="bcc-stats not-content">
-  <Stat value="9" title="Nove fasi">
-    Dalla prima idea dettata ai miglioramenti settimanali dopo il lancio, con obiettivo, input, output e gate di approvazione per ogni fase.
-  </Stat>
-  <Stat value="8" title="Un build loop in otto passi">
-    La stessa routine per ogni fetta del prodotto: piano, implementazione con i test, review, documentazione, merge, handoff.
-  </Stat>
-  <Stat value="15" title="Template e prompt">
-    Prompt pronti all'uso, template di issue e pull request e checklist da copiare nel tuo progetto.
-  </Stat>
-  <Stat value="✓" title="Un toolkit verificato">
-    Comandi di Claude Code, skill di Matt Pocock e integrazioni, verificati sulle fonti primarie.
-  </Stat>
-</div>
+## Sai sempre chi sta agendo
 
-## Chi fa cosa
+La Fase 5 ripete gli stessi otto passi per ogni fetta. Claude fa gran parte del lavoro, tu fai quello che solo tu puoi fare, e a un gate Claude si ferma finché non dici sì.
 
-Ogni passo è etichettato, così sai sempre chi agisce:
+<Loop />
 
-<div class="bcc-roles not-content">
-  <div class="bcc-rolecard" data-role="claude">
-    <Role as="claude" />
-    <p>Claude lo fa in autonomia.</p>
-  </div>
-  <div class="bcc-rolecard" data-role="you">
-    <Role as="you" />
-    <p>Lo fai tu: una decisione, un account, un pagamento o un test finale.</p>
-  </div>
-  <div class="bcc-rolecard" data-role="gate">
-    <Role as="gate" />
-    <p>Claude si ferma e aspetta la tua approvazione esplicita.</p>
-  </div>
-</div>
+## Sei strumenti da usare mentre costruisci
 
-## Il percorso
+Usano le checklist e i template del playbook e salvano i tuoi progressi solo in questo browser.
 
-<PhaseTiles
+<LinkList
   items={[
-    { title: 'Setup', description: 'Installa gli strumenti, collega GitHub, crea il progetto.', href: '/it/phases/f0-setup/' },
-    { title: 'Spec preliminare', description: 'Detta la tua idea e trasformala in una prima spec.', href: '/it/phases/f1-preliminary-spec/' },
-    { title: 'Discovery', description: 'Prendi ogni decisione aperta con /wayfinder.', href: '/it/phases/f2-discovery/' },
-    { title: 'Spec e architettura', description: 'Specifica finale, architettura e costi.', href: '/it/phases/f3-spec-architecture/' },
-    { title: 'Build phase', description: 'Suddividi il prodotto in fette verticali.', href: '/it/phases/f4-build-phases/' },
-    { title: 'Il build loop', description: 'Costruisci ogni fetta con piano, test e review.', href: '/it/phases/f5-build-loop/' },
-    { title: 'Integrazione', description: "Valida l'intero prodotto end-to-end.", href: '/it/phases/f6-integration/' },
-    { title: 'Deploy e lancio', description: 'Produzione, dominio, monitoraggio, rollback.', href: '/it/phases/f7-deploy/' },
-    { title: 'Post-lancio', description: 'Migliora ogni settimana senza rompere nulla.', href: '/it/phases/f8-post-launch/' },
+    { title: "Inizia il tuo progetto", description: "Tre domande, poi un piano: quante build phase, quale stack, quali test.", href: "/it/tools/start-wizard/" },
+    { title: "Tracker dei progressi", description: "La checklist di progetto e ogni Definition of Done, da spuntare man mano.", href: "/it/tools/tracker/" },
+    { title: "Costruttore di template", description: "Compila ogni segnaposto una volta sola e copia i template pronti all’uso.", href: "/it/tools/template-builder/" },
+    { title: "Compagno del build loop", description: "A che punto sei negli otto passi, con i gate G5 e G6.", href: "/it/tools/build-loop/" },
+    { title: "Misuratore di contesto", description: "Inserisci i token in uso: vai avanti, compatta o fai handoff.", href: "/it/tools/context-meter/" },
+    { title: "Coach AI", description: "Chiedi a Claude del playbook, con la tua chiave API Anthropic.", href: "/it/tools/coach/" },
   ]}
 />
 
-## Da tenere a portata di mano
+## 15 template, pronti da incollare
 
-<CardGrid>
-  <LinkCard title="Master checklist" description="Tutte le fasi in una pagina, da copiare nel progetto." href="/it/reference/checklist/" />
-  <LinkCard title="Quick reference" description="La sequenza esatta di comandi e prompt." href="/it/reference/quick-reference/" />
-  <LinkCard title="Template" description="Tutti i 15 template e i prompt bonus." href="/it/templates/" />
-</CardGrid>
+<TemplateSheet>
+  <LinkList
+    items={[
+      { title: "Tutti i template", description: "Prompt, template di issue e pull request, più il CLAUDE.md di progetto mostrato qui.", href: "/it/templates/" },
+      { title: "Master checklist", description: "Tutte le fasi in una pagina, da copiare nel progetto.", href: "/it/reference/checklist/" },
+      { title: "Quick reference", description: "La sequenza esatta di comandi e prompt.", href: "/it/reference/quick-reference/" },
+      { title: "Comandi e skill", description: "I comandi di Claude Code e le skill di Matt Pocock, verificati sulle fonti primarie.", href: "/it/toolkit/commands/" },
+      { title: "Skill di design e 3D", description: "Cosa installare per un prodotto bello da vedere: direzione visiva, revisione dell'interfaccia, three.js.", href: "/it/toolkit/design-skills/" },
+      { title: "Skill per il movimento e MCP di design", description: "Animazioni legate allo scroll, riferimenti, componenti e immagini: cosa installare e quanto costa.", href: "/it/toolkit/motion-and-media/" },
+    ]}
+  />
+</TemplateSheet>
+
+<div class="bcc-sources">
 
 Fonti primarie: documentazione ufficiale di Claude Code (code.claude.com) e repository `mattpocock/skills`, verificati l'11–12 novembre 2026. Prezzi e limiti dei servizi di terze parti verificati alla stessa data: cambiano spesso, ricontrollali prima di acquistare.
+
+</div>

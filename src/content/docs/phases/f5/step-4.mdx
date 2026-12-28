@@ -3,7 +3,7 @@
 title: "Step 4 — Review and tests"
 description: "Tests are not optional for critical features. Every phase closes only with all checks green."
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L1241
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L1261
 phase: F5
 ---
 
@@ -56,6 +56,7 @@ A <Term id="regression">regression</Term>[^33] is found by running the *whole* s
 - `/code-review` <Role as="bundled" />: looks for correctness bugs in the current diff; it accepts an effort level and `--fix` to apply the fixes. The `ultra` level starts a multi-agent review in the cloud (3 free runs with Pro and Max, then credits).
 - `/simplify` <Role as="bundled" />: four agents in parallel look for simplifications and reuse; it doesn't look for bugs.
 - `/security-review` <Role as="builtin" />: analyses the <Term id="branch">branch</Term>'s changes against the remote's main branch looking for vulnerabilities. Mandatory in phases that touch login, permissions, payments or personal data.
+- `/web-design-guidelines` and `/design:accessibility-review` <Role as="integration" />: in phases that change the interface, the first checks the code against a list of rules, the second checks contrast, keyboard and screen readers. You install them: see [Design and 3D skills](/toolkit/design-skills/). If the phase adds animations, also ask for the screenshots described in [Motion skills and design MCPs](/toolkit/motion-and-media/).
 
 ## Manual testing
 

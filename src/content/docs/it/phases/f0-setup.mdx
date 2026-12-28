@@ -3,7 +3,7 @@
 title: "Fase 0 · Setup del progetto e dell'ambiente"
 description: "Avere PC, account e repository pronti: Claude Code installato e collegato a GitHub, skill di Matt Pocock configurate, struttura standard delle cartelle."
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L281
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L283
 phase: F0
 ---
 
@@ -21,7 +21,7 @@ import Role from '~/components/Role.astro';
 | **Obiettivo** | Avere PC, account e <Term id="repository">repository</Term> pronti: Claude Code installato e collegato a <Term id="git-github">GitHub</Term>, <Term id="skill">skill</Term> di Matt Pocock configurate, struttura standard delle cartelle. |
 | **Input** | Solo il nome provvisorio del progetto. |
 | **Output** | Strumenti installati; repository GitHub privato con struttura standard; `CLAUDE.md`; `.claude/settings.json`; skill configurate; label GitHub. |
-| **Strumenti** | <Term id="winget">winget</Term>, Git, GitHub <Term id="cli-terminale">CLI</Term> (`gh`), <Term id="nodejs-npm-npx">Node.js</Term>, VS Code, Claude Code, <Term id="plugin">plugin</Term> `mattpocock-skills`. |
+| **Strumenti** | <Term id="winget">winget</Term>, Git, GitHub <Term id="cli-terminale">CLI</Term> (`gh`), <Term id="nodejs-npm-npx">Node.js</Term>, VS Code, Claude Code, <Term id="plugin">plugin</Term> `mattpocock-skills`; skill di design se il prodotto ha un'interfaccia. |
 | **Gate** | Nessuno. |
 | **Tempo tipico** | 1–2 ore la prima volta sul PC; 10–15 minuti per ogni nuovo progetto. |
 
@@ -223,13 +223,15 @@ I comandi che usano finestre di dialogo del terminale rispondono *isn't availabl
 
 </UnderTheHood>
 
-## 0.6 Installa le skill di Matt Pocock (una volta per PC)
+## 0.6 Installa le skill (una volta per PC)
 
 <Only surface="desktop">
 
 Nell'app desktop i plugin si gestiscono dal pulsante **+** accanto alla casella del prompt: **Plugins → Add plugins** apre il catalogo dei plugin, dove puoi cercare `mattpocock-skills`. Poi scrivi `/` nella casella del prompt: le skill del plugin compaiono nell'elenco. Le note qui sotto sui nomi delle skill e sul conflitto di `code-review` valgono anche per l'app desktop.
 
 </Only>
+
+### Skill di Matt Pocock: per ogni progetto
 
 Le skill[^16] di Matt Pocock sono un insieme open source (licenza MIT) di procedure di ingegneria: discovery, specifica, suddivisione del lavoro, <Term id="tdd">TDD</Term>, review, handoff. Per Claude Code il metodo consigliato dal README è il plugin, che si aggiorna da solo:
 
@@ -245,6 +247,19 @@ In alternativa, dentro una sessione: `/plugin install mattpocock-skills@claude-p
 - **Conflitto su `code-review`.** Claude Code ha già un `/code-review` incluso: il nome breve avvia quello. La review di Matt Pocock si richiama con `/mattpocock-skills:code-review`.
 - **Un solo metodo di installazione.** L'alternativa `npx skills@latest add mattpocock/skills` copia le skill come file modificabili nel progetto, da aggiornare a mano con `npx skills@latest update`. Non usare entrambi i metodi: avresti ogni skill due volte.
 :::
+
+### Skill di design: se il prodotto ha un'interfaccia
+
+Le skill di Matt Pocock non si occupano dell'aspetto del prodotto. Se il tuo ha delle schermate, aggiungi due plugin pubblicati da Anthropic <Role as="integration" />: `frontend-design` fissa una direzione visiva prima del codice, `design` revisiona schermate, testi e accessibilità.
+
+**PowerShell · installazione dei plugin di design**
+```powershell
+claude plugin install frontend-design@claude-plugins-official
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins
+```
+
+Altri due set vanno nel singolo progetto, dopo averlo creato (0.7): la revisione dell'interfaccia di Vercel per ogni sito o web app, e le skill three.js solo se ti serve il 3D. I comandi, cosa fa ciascuna skill e cosa controllare prima di installare sono in [Skill di design e 3D](/it/toolkit/design-skills/). Per animazioni legate allo scroll, raccolte di riferimenti e generazione di immagini, continua con [Skill per il movimento e MCP di design](/it/toolkit/motion-and-media/).
 
 ## 0.7 Crea il progetto e il repository (ogni nuovo progetto)
 
@@ -446,6 +461,7 @@ Sicurezza rinforzata, per i connettori (server MCP):
 - [ ] Cartella del progetto fuori da OneDrive; repository GitHub privato creato e collegato.
 - [ ] Struttura standard, `CLAUDE.md` e `.claude/settings.json` presenti nel primo commit.
 - [ ] `/setup-matt-pocock-skills` eseguito; label `build-phase` e `tech-debt` create.
+- [ ] Se il prodotto ha un'interfaccia: plugin `frontend-design` e `design` installati e visibili in `/skills`.
 
 :::tip[Definition of Done · Fase 0]
 Da un terminale nuovo, `claude` si avvia nella cartella del progetto, `/skills` mostra le skill di Matt Pocock, `gh repo view --web` apre il repository privato con la struttura standard e il `CLAUDE.md` contiene la sezione `Agent skills`.

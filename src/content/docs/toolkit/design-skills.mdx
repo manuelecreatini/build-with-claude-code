@@ -1,0 +1,134 @@
+---
+# Generated from content-source/playbook.en.md by scripts/split-playbook.mjs. Edit the source, not this file.
+title: "Toolkit · Design and 3D skills"
+description: "Matt Pocock's skills cover the engineering: they decide, specify, build and review. They do not teach Claude to make a product that looks and reads well.…"
+lastVerified: 2026-12-28
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L2791
+sidebar:
+  order: 3
+---
+
+import Term from '~/components/Term.astro';
+
+Matt Pocock's <Term id="skill">skills</Term> cover the engineering: they decide, specify, build and review. They do not teach Claude to make a product that looks and reads well. Without guidance, an AI-built interface tends to look like every other AI-built interface. The skills on this page fill that gap. None of them is included in Claude Code: you have to install them.
+
+## What to install
+
+| Set | What it adds | Who needs it | Published by |
+|---|---|---|---|
+| Matt Pocock's skills ★ | The engineering method used in every phase. | Every project (Phase 0, section 0.6). | Matt Pocock, MIT licence |
+| `frontend-design` ★ | A visual direction before the code: palette, typography, layout, with deliberate choices instead of default ones. | Every product with an interface. | Anthropic, official marketplace |
+| `design` ★ | Seven skills: design critique, design system, interface copy, accessibility review, developer handoff, user research, research synthesis. | Every product with an interface. | Anthropic, `knowledge-work-plugins` marketplace |
+| `web-design-guidelines` ★ | A review of the interface code against Vercel's guidelines, with findings as `file:line`. | Every website or web app. | Vercel, MIT licence (about 36,500 stars) |
+| `threejs-skills` | 18 skills on three.js: scenes, geometry, materials, lights, loading models, shaders, performance, React Three Fiber. | Only products with 3D in the browser. | CloudAI-X (community), MIT licence (about 5,800 stars) |
+| `threejs-devtools-mcp` | An <Term id="mcp">MCP</Term> server that lets Claude inspect the running 3D scene, try changes live and find what slows it down. | Only products with 3D, once a scene exists. | Dmitriy Golub (community), MIT licence (about 160 stars) |
+| `figma` | Reads designs, components and variables from Figma files. | Only if your designs are in Figma. | Figma, official marketplace |
+| `algorithmic-art`, `canvas-design` | Generative art in code; posters and static visuals as PNG or PDF. | Only if you need original visuals. | Anthropic, `anthropics/skills` <Term id="repository">repository</Term> |
+
+★ = recommended set. <Term id="git-github">GitHub</Term> stars as shown on 28 December 2026.
+
+## Install the recommended set
+
+Once per computer, the two <Term id="plugin">plugins</Term> (the commands on this page are the same on Windows, macOS and Linux):
+
+**PowerShell · design plugins**
+```powershell
+claude plugin install frontend-design@claude-plugins-official
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins
+```
+
+In every project with a web interface, from the project folder:
+
+**PowerShell · web interface review**
+```powershell
+npx skills@latest add vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code
+```
+
+This command copies the skill into `.claude/skills/`: <Term id="commit">commit</Term> the folder, so it is there in every clone and in cloud sessions. Then open a new session, or type `/reload-plugins` and `/reload-skills` in the one you have open, and check with `/skills`.
+
+## Install the 3D set, only in the projects that need it
+
+**PowerShell · three.js skills and scene inspector**
+```powershell
+npx skills@latest add cloudai-x/threejs-skills --agent claude-code
+claude mcp add threejs-devtools-mcp -- npx -y threejs-devtools-mcp
+```
+
+Run both from the project folder. The inspector works on a running app: start `npm run dev`, then ask "show me the scene tree" or "why is my model invisible?". It opens its own browser tab, which has to stay open. Check the connection with `/mcp`.
+
+## Optional sets
+
+**PowerShell · Figma and original visuals**
+```powershell
+claude plugin install figma@claude-plugins-official
+npx skills@latest add anthropics/skills --skill algorithmic-art canvas-design --agent claude-code
+```
+
+Figma asks you to sign in the first time: type `/mcp` and follow the link.
+
+:::danger[Before you install any skill or plugin]
+- **It can act on your computer.** Claude Code's documentation warns that plugins can run code with access to your files and shell, and that Anthropic cannot verify what third-party plugins contain. Skills are instructions Claude follows with your permissions.
+- **Community sets deserve a look first.** `threejs-skills` and `threejs-devtools-mcp` are not published by Anthropic, nor by the three.js project. Open the repository and read the `SKILL.md` files before you install them.
+- **Update on purpose.** Skills copied with `npx` stay as they are until you run `npx skills@latest update`: read the differences before you commit them.
+:::
+
+## When to use each one
+
+| Skill | What it is for | When in the playbook | Phase |
+|---|---|---|---|
+| `frontend-design` | Chooses a visual direction, then builds the page. Claude also uses it on its own when you ask for an interface. | Mockups and prototypes; the first screen of every new area. | F3, F5 |
+| `/design:design-system` | Audits, documents or extends colours, type, spacing and components. | Before the first interface <Term id="build-phase-bp">build phase</Term>, then when screens start to diverge. | F3, F5 |
+| `/design:design-critique` | Structured feedback on usability, hierarchy and consistency, from a screenshot or a Figma link. | Before gate G3 and on finished screens. | F3, F5 |
+| `/design:ux-copy` | Buttons, error messages, empty states. | Every phase with new screens. | F5 |
+| `/web-design-guidelines` | Reviews the interface files against a fixed list of rules. | Step 4 of the build loop, next to the code review. | F5 |
+| `/design:accessibility-review` | A <Term id="wcag">WCAG</Term> 2.1 AA audit: contrast, keyboard, touch targets, screen readers. | On key screens, and on the whole product before launch. | F5, F6 |
+| `/design:user-research`, `/design:research-synthesis` | Interview plans; themes and recommendations from interviews, surveys and feedback. | Discovery; feedback after launch. | F2, F8 |
+| `/design:design-handoff` | Specifications for whoever will write the code. | Only if someone else builds the interface. | F3 |
+| `threejs-*` | Up-to-date three.js instructions. Claude picks the right one from your request. | Build phases with a 3D scene. | F5 |
+
+:::note[How names are written]
+Skills from a plugin carry its prefix, for example `/design:design-critique`. Don't confuse the `design` plugin with `/design`, the skill bundled with Claude Code that draws mockups: they are two different things and they work well together. Skills copied into the project have no prefix: `/web-design-guidelines`.
+:::
+
+## A working sequence for a new interface
+
+1. Settle the look before the code. Use `/design` for mockups, or this prompt:
+
+```text
+Use the frontend-design skill. Read docs/02-product-spec.md (UI/UX section).
+Propose two clearly different visual directions for the home screen: palette,
+typography, layout and the one element people will remember. Explain why each
+one fits our users. Do not write code until I choose.
+```
+
+2. Turn the chosen direction into rules: `/design:design-system` to define colours, type, spacing and components, saved in `DESIGN.md` (see [Motion skills and design MCPs](/toolkit/motion-and-media/)).
+3. Build one screen at a time in the build loop, starting from those rules.
+4. Review every finished screen on desktop and mobile: `/web-design-guidelines` on the changed files, `/design:design-critique` on a screenshot.
+5. Before launch, run `/design:accessibility-review` on the main journeys.
+
+You decide what looks right. These skills give you options and find problems; they don't know your customers.
+
+## Is 3D worth it?
+
+3D costs loading time, battery and maintenance. Use it when it explains something that a picture can't: a product to turn around, a space to walk through, a process that builds up step by step. If it is only decoration, a still image does the job.
+
+This site's homepage is a working example, and its code is open. Four rules it follows, to copy into your <Term id="issue">issue</Term> as acceptance criteria:
+
+- The page is complete without the scene: still pictures replace it when there is no graphics card or no WebGL.
+- three.js loads after the rest of the page, and only on the page that uses it (here, about 135 KB compressed).
+- With *reduced motion* turned on in the operating system, nothing animates.
+- The scene draws only while something moves.
+
+Test on a real mid-range phone, not only on your computer.
+
+## What to avoid
+
+- **Installing everything.** The name and description of every skill take up context in every session. Keep the 3D set in the projects that use it, and run `/skill-doctor` to see what each skill costs.
+- **Two guides for the same job.** Impeccable (`pbakaus/impeccable`, Apache 2.0 licence, about 132,000 stars) is a popular alternative to `frontend-design`: 24 commands, plus an automatic check after every edit to an interface file. Choose one of the two, or you will get conflicting advice. `ui-ux-pro-max`, on the next page, works better as a catalogue of palettes and fonts than as a second guide.
+- **The same skill twice.** Anthropic's `example-skills` plugin also contains `frontend-design`: that is why the command above installs only the two skills you need.
+- **Old guides that mention `claude-plugins-community`.** Its README says the repository is deprecated and will be deleted. Look for plugins in the official marketplace or on claude.ai/plugins.
+
+:::note[Connectors that ask you to sign in]
+The `design` plugin also lists connectors for Slack, Figma, Linear, Asana, Atlassian, Notion and Intercom. They appear in `/mcp` as not connected. You can ignore them: the skills work with a screenshot or a description. Connect only the services you use.
+:::

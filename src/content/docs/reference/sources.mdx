@@ -1,33 +1,53 @@
 ---
 # Generated from content-source/playbook.en.md by scripts/split-playbook.mjs. Edit the source, not this file.
 title: "Appendix B · Sources and verification date"
-description: "All sources were consulted on 11–12 November 2026. Pricing pages and documentation change often: check again before buying, or if a command doesn't behave…"
+description: "All sources were consulted on 11–12 November 2026, except those on design, 3D and motion skills, consulted on 28 December 2026. Pricing pages and…"
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L3069
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L3409
 sidebar:
   order: 4
 ---
 
 import Term from '~/components/Term.astro';
 
-All sources were consulted on 11–12 November 2026. Pricing pages and documentation change often: check again before buying, or if a command doesn't behave as described.
+All sources were consulted on 11–12 November 2026, except those on design, 3D and motion <Term id="skill">skills</Term>, consulted on 28 December 2026. Pricing pages and documentation change often: check again before buying, or if a command doesn't behave as described.
 
 | Source | Used for |
 |---|---|
-| **Matt Pocock's <Term id="skill">skills</Term>** |  |
+| **Matt Pocock's skills** |  |
 | `mattpocock/skills` README<br />[https://github.com/mattpocock/skills](https://github.com/mattpocock/skills) | List and classification of the 27 skills, installation (<Term id="plugin">plugin</Term> and skills.sh), `/setup-matt-pocock-skills`, rationale. |
 | `skills/engineering/wayfinder/SKILL.md` (same <Term id="repository">repository</Term>) | Map, <Term id="decision-ticket">decision tickets</Term>, types, fog, frontier, session rules. |
 | `skills/productivity/handoff/SKILL.md` | Content and location of the handoff document. |
 | `skills/engineering/to-spec/SKILL.md`, `to-tickets/SKILL.md`, `implement/SKILL.md`, `setup-matt-pocock-skills/SKILL.md` | Spec sections, vertical slices, approval before publishing, implementation discipline, triage labels. |
 | AI Hero, "The /wayfinder Skill" page<br />[https://www.aihero.dev/skills-wayfinder](https://www.aihero.dev/skills-wayfinder) | When to use `/wayfinder` rather than `/grill-with-docs`; known problems and mitigations. |
 | AI Hero, skills index and changelog<br />[https://www.aihero.dev/skills.md](https://www.aihero.dev/skills.md) | Versions 1.1 (July 2026), 1.2 (August 2026), 1.3 (October 2026) and renames. |
+| **Design and 3D skills** |  |
+| Anthropic's marketplaces<br />[https://github.com/anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) and [https://github.com/anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | `frontend-design`, `figma` and `design` plugins: contents and installation. |
+| `anthropics/skills` repository<br />[https://github.com/anthropics/skills](https://github.com/anthropics/skills) | `algorithmic-art`, `canvas-design`; contents of the `example-skills` plugin. |
+| `vercel-labs/agent-skills` repository<br />[https://github.com/vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `web-design-guidelines`: what it checks, installation. |
+| `CloudAI-X/threejs-skills` repository<br />[https://github.com/CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | The 18 three.js skills, installation. |
+| `threejs-devtools-mcp` repository<br />[https://github.com/DmitriyGolub/threejs-devtools-mcp](https://github.com/DmitriyGolub/threejs-devtools-mcp) | What the scene inspector does, installation. |
+| `pbakaus/impeccable` repository<br />[https://github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | The alternative to `frontend-design`: commands and automatic check. |
+| Discover plugins and Plugin security<br />[https://code.claude.com/docs/en/discover-plugins](https://code.claude.com/docs/en/discover-plugins) and [https://code.claude.com/docs/en/plugins/security](https://code.claude.com/docs/en/plugins/security) | Installing plugins, `/reload-plugins`, warning on third-party plugins. |
+| **Motion skills and design <Term id="mcp">MCPs</Term>** |  |
+| `greensock/gsap-skills` repository and GSAP licence<br />[https://github.com/greensock/gsap-skills](https://github.com/greensock/gsap-skills) and [https://gsap.com/standard-license](https://gsap.com/standard-license) | The eight skills, installation; what the free licence allows. |
+| ScrollTrigger documentation<br />[https://gsap.com/docs/v3/Plugins/ScrollTrigger/](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) | Meaning of `pin`, `scrub`, `start` and `end`. |
+| `scroll-experience` skill<br />[https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/scroll-experience](https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/scroll-experience) | Contents, licence, risk label. |
+| `ui-ux-pro-max-skill` repository<br />[https://github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Contents, installation, Python requirement. |
+| React Bits and Paper Shaders<br />[https://github.com/DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) and [https://github.com/paper-design/shaders](https://github.com/paper-design/shaders) | Installation and licences. |
+| Awwwards MCP and Mobbin<br />[https://github.com/INSANE0777/Awwwards-mcp](https://github.com/INSANE0777/Awwwards-mcp) and [https://docs.mobbin.com/mcp/clients/claude-code-cli](https://docs.mobbin.com/mcp/clients/claude-code-cli) | Installation, requirements, plan needed. |
+| Figma, Paper, shadcn/ui, 21st.dev<br />[https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/), [https://paper.design/docs/mcp](https://paper.design/docs/mcp), [https://ui.shadcn.com/docs/mcp](https://ui.shadcn.com/docs/mcp), [https://21st.dev/mcp](https://21st.dev/mcp) | Installation, limits and prices. |
+| Recraft, fal, OpenArt, Higgsfield<br />[https://www.recraft.ai/mcp](https://www.recraft.ai/mcp), [https://fal.ai/docs/documentation/setting-up/mcp](https://fal.ai/docs/documentation/setting-up/mcp), [https://openart.ai/mcp](https://openart.ai/mcp), [https://higgsfield.ai/mcp](https://higgsfield.ai/mcp) | Installation, credits. |
+| DESIGN.md format<br />[https://github.com/google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Contents of the file, check command, alpha status. |
+| web.dev and MDN<br />[https://web.dev/articles/cls](https://web.dev/articles/cls), [https://web.dev/articles/inp](https://web.dev/articles/inp), [https://web.dev/articles/animations-guide](https://web.dev/articles/animations-guide), [https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline) | CLS and INP thresholds, which properties to animate, browser support. |
+| Paralect and Snyk guides<br />[https://www.paralect.com/mcp/top-design-mcp-servers](https://www.paralect.com/mcp/top-design-mcp-servers) and [https://snyk.io/articles/top-claude-skills-ui-ux-engineers/](https://snyk.io/articles/top-claude-skills-ui-ux-engineers/) | Further reading: comparisons of design MCPs and interface skills. |
 | **Claude Code (official documentation)** |  |
 | Quickstart<br />[https://code.claude.com/docs/en/quickstart](https://code.claude.com/docs/en/quickstart) | Installation on Windows, macOS and Linux; accounts; essential commands. |
 | Commands<br />[https://code.claude.com/docs/en/commands](https://code.claude.com/docs/en/commands) | Built-in commands and bundled skills, aliases, requirements. |
 | <Term id="context-window">Context window</Term><br />[https://code.claude.com/docs/en/context-window](https://code.claude.com/docs/en/context-window) | What survives <Term id="compaction">compaction</Term>; `/context`; `/autocompact`; 1-million-token windows. |
 | Skills<br />[https://code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) | Skill locations and names, plugin prefix, name conflicts, `disable-model-invocation`. |
 | <Term id="permission-mode">Permission modes</Term><br />[https://code.claude.com/docs/en/permission-modes](https://code.claude.com/docs/en/permission-modes) | Permission modes, <Term id="plan-mode">plan mode</Term>, `Shift+Tab`, plan approval. |
-| Documentation map<br />[https://code.claude.com/docs/en/claude_code_docs_map.md](https://code.claude.com/docs/en/claude_code_docs_map.md) | Overall structure: <Term id="git-github">GitHub</Term> Actions, <Term id="mcp">MCP</Term>, memory, sessions. |
+| Documentation map<br />[https://code.claude.com/docs/en/claude_code_docs_map.md](https://code.claude.com/docs/en/claude_code_docs_map.md) | Overall structure: <Term id="git-github">GitHub</Term> Actions, MCP, memory, sessions. |
 | **Service pricing and limits** |  |
 | Claude [https://claude.com/pricing](https://claude.com/pricing) | Pro 20 USD a month (17 billed annually), Max from 100 USD; Claude Code included. |
 | GitHub [https://docs.github.com/en/get-started/learning-about-github/githubs-plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) | 2,000 Actions minutes a month on private repositories (Free). |
@@ -38,5 +58,5 @@ All sources were consulted on 11–12 November 2026. Pricing pages and documenta
 | Sentry, via Activepieces, "Sentry Pricing 2026" (data checked on 3 November 2026) | Developer plan: 1 user, 5,000 errors a month. Third-party source: check on sentry.io. |
 
 :::note[How to keep the playbook up to date]
-Once a quarter: (1) compare the skills list with the `mattpocock/skills` README and read the changelog on aihero.dev; (2) skim `/release-notes` in Claude Code; (3) check the pricing pages again; (4) update the templates and the quick reference. You can ask Claude to do it for you with a scheduled task.
+Once a quarter: (1) compare the skills list with the `mattpocock/skills` README and read the changelog on aihero.dev, then check that the design, 3D and motion skills are still maintained; (2) skim `/release-notes` in Claude Code; (3) check the pricing pages again; (4) update the templates and the quick reference. You can ask Claude to do it for you with a scheduled task.
 :::

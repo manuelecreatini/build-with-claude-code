@@ -1,221 +1,486 @@
-/* Homepage (splash template): hero card, stats, role cards, phase tiles. */
+/* Homepage. The journey (hero + nine phases) is one full-width teal field; the sections after it
+   sit on the page background. */
+
+/* ---------- Page frame: the homepage panel has no padding, its parts set their own ---------- */
+.content-panel:has(.bcc-journey) {
+  padding: 0;
+}
+.content-panel:has(.bcc-journey) > .sl-container {
+  --bcc-gutter: 1.25rem;
+  max-width: none;
+}
+.content-panel:has(.bcc-journey) > .sl-container > :not(.bcc-journey) {
+  margin-top: 0;
+  padding-inline: var(--bcc-gutter);
+}
+
+@media (min-width: 60rem) {
+  .content-panel:has(.bcc-journey) > .sl-container {
+    /* Same left edge as the text in the journey. */
+    --bcc-gutter: max(2.5rem, calc((100% - 79rem) / 2));
+  }
+}
+
+/* ---------- Journey ---------- */
+.bcc-journey {
+  background: var(--bcc-field);
+  color: var(--bcc-on-field);
+}
+.bcc-journey :is(a, button):focus-visible {
+  outline-color: var(--bcc-on-field);
+}
+.bcc-journey__in {
+  display: grid;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.bcc-journey .hero.bcc-journey__hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 2.5rem 0 0.5rem;
+}
+.bcc-journey h1 {
+  margin: 0;
+  color: var(--bcc-on-field);
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.bcc-journey .hero .tagline {
+  max-width: 33rem;
+  margin: 0;
+  color: var(--bcc-on-field-muted);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+}
+.bcc-journey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 0.5rem;
+}
+.bcc-journey .sl-link-button {
+  min-height: 2.75rem;
+}
+.bcc-journey .sl-link-button.primary {
+  border-color: var(--bcc-paper);
+  background: var(--bcc-paper);
+  color: var(--bcc-paper-ink);
+}
+.bcc-journey .sl-link-button.primary:hover {
+  background: #ffffff;
+}
+.bcc-journey .sl-link-button.minimal {
+  color: var(--bcc-on-field);
+  text-decoration: underline;
+  text-decoration-color: var(--bcc-field-line);
+  text-underline-offset: 0.35em;
+}
+.bcc-journey .sl-link-button.minimal:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The bench stays in view while the phases scroll past it. */
+.bcc-stage {
+  position: sticky;
+  z-index: 1;
+  top: var(--sl-nav-height);
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  background: var(--bcc-field);
+}
+.bcc-stage__view {
+  position: relative;
+  height: min(42svh, 80vw);
+}
+.bcc-stage__view > :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.35s;
+}
+.bcc-stage__view > canvas {
+  opacity: 0;
+}
+[data-scene='live'] .bcc-stage__view > canvas {
+  opacity: 1;
+}
+[data-scene='live'] .bcc-stage__view > img {
+  opacity: 0;
+}
+.bcc-stage__label {
+  position: absolute;
+  inset: 0 auto auto 0.6rem;
+  color: var(--bcc-on-field);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.bcc-stage__label[hidden] {
+  display: none;
+}
+.bcc-stage__rail {
+  display: flex;
+  gap: 0.25rem;
+  padding-bottom: 0.75rem;
+}
+.bcc-stage__rail a {
+  flex: 1;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  padding-top: 0.5rem;
+  color: var(--bcc-on-field-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.bcc-stage__rail a::before {
+  content: '';
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bcc-field-line);
+  transition: background-color 0.2s;
+}
+.bcc-stage__rail a:hover {
+  color: var(--bcc-on-field);
+}
+.bcc-stage__rail a:hover::before {
+  background: var(--bcc-on-field-muted);
+}
+.bcc-stage__rail a[aria-current] {
+  color: var(--bcc-on-field);
+  font-weight: 600;
+}
+.bcc-stage__rail a[aria-current]::before {
+  background: var(--bcc-field-gate);
+}
+
+/* The phases */
+.bcc-path {
+  padding-block: 2.5rem 3rem;
+}
+.bcc-path h2 {
+  margin: 0;
+  color: var(--bcc-on-field);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.bcc-path__intro {
+  max-width: 30rem;
+  margin: 0.75rem 0 0;
+  color: var(--bcc-on-field-muted);
+  font-size: 1.0625rem;
+}
+.bcc-path ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bcc-path li {
+  max-width: 31rem;
+  margin: 0;
+  padding-block: 2.5rem;
+  scroll-margin-top: calc(var(--sl-nav-height) + 42svh + 3rem);
+}
+.bcc-path li + li {
+  border-top: 1px solid var(--bcc-field-line);
+}
+.bcc-path li p {
+  margin: 0;
+  color: var(--bcc-on-field-muted);
+  line-height: 1.55;
+}
+.bcc-path li .bcc-path__n {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.bcc-path li[data-active] .bcc-path__n {
+  color: var(--bcc-field-gate);
+}
+.bcc-path h3 {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--bcc-on-field);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.bcc-path dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+.bcc-path dl > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+.bcc-path dt {
+  color: var(--bcc-on-field-muted);
+  font-size: 0.9375rem;
+}
+.bcc-path dd {
+  margin: 0;
+  color: var(--bcc-on-field);
+  font-size: 0.9375rem;
+}
+.bcc-path dd b {
+  color: var(--bcc-field-gate);
+  font-weight: 600;
+}
+.bcc-path__open {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--bcc-on-field);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bcc-field-line);
+  text-underline-offset: 0.35em;
+}
+.bcc-path__open:hover {
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.bcc-journey) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (min-width: 60rem) {
+  .bcc-journey__in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 2rem;
+    padding-inline: 2.5rem;
+  }
+  .bcc-journey .hero.bcc-journey__hero {
+    grid-column: 1;
+    min-height: calc(100svh - var(--sl-nav-height));
+    padding: 2rem 0 5rem;
+  }
+  .bcc-path {
+    grid-column: 1;
+    padding-block: 0 12svh;
+  }
+  .bcc-stage {
+    grid-area: 1 / 2 / span 2 / span 1;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--sl-nav-height));
+    margin-inline: 0 -1.5rem;
+    padding: 0 1.5rem 1rem 0;
+  }
+  .bcc-stage__view {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .bcc-path li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 58svh;
+    scroll-margin-top: 21svh;
+  }
+  .bcc-path li + li {
+    border-top: 0;
+  }
+}
+
+/* ---------- Sections after the journey ---------- */
+.content-panel:has(.bcc-journey) .sl-markdown-content {
+  padding-block: 4.5rem 2rem;
+}
+.content-panel:has(.bcc-journey) .sl-markdown-content > h2,
+.content-panel:has(.bcc-journey) .sl-markdown-content > .sl-heading-wrapper {
+  max-width: 40rem;
+  margin-top: 5.5rem;
+}
+.content-panel:has(.bcc-journey) .sl-markdown-content > :first-child {
+  margin-top: 0;
+}
+.content-panel:has(.bcc-journey) .sl-markdown-content h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.content-panel:has(.bcc-journey) .sl-markdown-content > p {
+  max-width: 42rem;
+  margin-top: 0.9rem;
+  color: var(--bcc-muted);
+  font-size: 1.0625rem;
+}
+
+/* Eight steps, one flat colour per role */
+.bcc-loop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  list-style: none;
+}
+.bcc-loop li {
+  margin: 0;
+  background: var(--bcc-claude-soft);
+}
+.bcc-loop li[data-role='you'] {
+  background: var(--bcc-you-soft);
+}
+.bcc-loop li[data-role='gate'] {
+  background: var(--bcc-gate-soft);
+}
+.bcc-loop a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.75rem;
+  height: 100%;
+  min-height: 9rem;
+  padding: 1rem;
+  color: var(--bcc-ink);
+  font-family: var(--bcc-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.bcc-loop a:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.bcc-loop a:focus-visible {
+  outline-offset: -4px;
+}
+.bcc-loop .bcc-badge {
+  background: var(--bcc-surface);
+  font-family: var(--__sl-font);
+}
+@media (min-width: 40rem) {
+  .bcc-loop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 72rem) {
+  .bcc-loop {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .bcc-loop a {
+    min-height: 13rem;
+  }
+}
+
+/* Links with a description, on hairlines */
+.bcc-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  column-gap: 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bcc-links li {
+  position: relative;
+  margin: 0;
+  padding-block: 1.1rem 1.4rem;
+  border-top: 1px solid var(--bcc-line);
+}
+.bcc-links a {
+  color: var(--bcc-ink);
+  font-family: var(--bcc-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+/* The whole row is the target. */
+.bcc-links a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.bcc-links li:hover {
+  border-color: var(--bcc-accent);
+}
+.bcc-links li:hover a {
+  color: var(--bcc-accent);
+}
+.bcc-links p {
+  margin: 0.3rem 0 0;
+  color: var(--bcc-muted);
+  line-height: 1.5;
+}
+
+/* A real template on the bench */
+.bcc-sheet {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.bcc-sheet__paper {
+  position: relative;
+  height: 24rem;
+  padding: 1.5rem 1.5rem 0;
+  border-radius: 16px;
+  background: var(--bcc-field);
+  color: var(--bcc-on-field-muted);
+  font-family: var(--__sl-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.bcc-sheet__paper .h {
+  color: var(--bcc-on-field);
+  font-weight: 600;
+}
+.bcc-sheet .bcc-links {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .bcc-sheet {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem;
+  }
+  .bcc-sheet__paper {
+    height: 100%;
+    min-height: 25rem;
+    max-height: 27rem;
+    padding: 2rem 2rem 0;
+  }
+}
+.content-panel:has(.bcc-journey) .bcc-sources {
+  max-width: 46rem;
+  margin-top: 4rem;
+  color: var(--bcc-muted);
+  font-size: var(--sl-text-sm);
+}
+
+/* ---------- The 404 page keeps Starlight's hero ---------- */
 .hero {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
 }
 .hero .tagline {
   max-width: 36rem;
   color: var(--bcc-muted);
-}
-
-/* Hero illustration: a small "session" card, decorative only. */
-.bcc-hero-card {
-  width: min(100%, 25rem);
-  border: 1px solid var(--bcc-line);
-  border-radius: 18px;
-  background: var(--bcc-surface);
-  box-shadow: var(--bcc-shadow-lg);
-  font-size: 0.875rem;
-  text-align: start;
-  overflow: hidden;
-}
-.bcc-hero-card__bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--bcc-line);
-  background: var(--bcc-bg);
-}
-.bcc-hero-card__bar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--bcc-line);
-}
-.bcc-hero-card__bar b {
-  margin-inline-start: auto;
-  color: var(--bcc-muted);
-  font-family: var(--__sl-font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.bcc-hero-card ol {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 1rem;
-  list-style: none;
-}
-.bcc-hero-card li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0;
-  padding: 0.45rem 0.6rem;
-  border-radius: 10px;
-  color: var(--bcc-muted);
-}
-.bcc-hero-card li::before {
-  content: '';
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 2px solid var(--bcc-line);
-  border-radius: 50%;
-}
-.bcc-hero-card li[data-s='done'] {
-  color: var(--bcc-text);
-}
-.bcc-hero-card li[data-s='done']::before {
-  border-color: var(--bcc-accent);
-  background: var(--bcc-accent)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
-    center / 70% no-repeat;
-}
-.bcc-hero-card li[data-s='now'] {
-  background: var(--bcc-accent-soft);
-  color: var(--bcc-ink);
-  font-weight: 600;
-}
-.bcc-hero-card li[data-s='now']::before {
-  border-color: var(--bcc-accent);
-  box-shadow: inset 0 0 0 3px var(--bcc-accent-soft), inset 0 0 0 10px var(--bcc-accent);
-}
-.bcc-hero-card li[data-s='gate'] {
-  color: var(--bcc-gate);
-}
-.bcc-hero-card li[data-s='gate']::before {
-  border-color: var(--bcc-gate);
-  border-style: dashed;
-}
-.bcc-hero-card kbd {
-  margin-inline-start: auto;
-  padding: 0.05rem 0.4rem;
-  border-radius: 6px;
-  background: var(--bcc-code);
-  color: var(--bcc-muted);
-  font-family: var(--__sl-font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-}
-@media (max-width: 50rem) {
-  .hero-html { display: none; }
-}
-
-/* Stats strip */
-.bcc-stats {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-}
-.bcc-stat {
-  margin: 0 !important;
-  padding: 1.25rem 1.25rem 1.1rem;
-  border: 1px solid var(--bcc-line);
-  border-radius: 16px;
-  background: var(--bcc-surface);
-}
-.bcc-stat p { margin: 0; }
-.bcc-stat__value {
-  color: var(--bcc-accent);
-  font-family: var(--bcc-font-display);
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.bcc-stat__title {
-  margin-top: 0.6rem !important;
-  color: var(--bcc-ink);
-  font-family: var(--bcc-font-display);
-  font-weight: 600;
-}
-.bcc-stat__body {
-  margin-top: 0.3rem;
-  color: var(--bcc-muted);
-  font-size: var(--sl-text-sm);
-}
-.bcc-stat__body > * { margin: 0; }
-
-/* Role cards */
-.bcc-roles {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-}
-.bcc-rolecard {
-  margin: 0 !important;
-  padding: 1rem 1.1rem;
-  border-radius: 16px;
-  background: var(--bcc-claude-soft);
-}
-.bcc-rolecard[data-role='you'] { background: var(--bcc-you-soft); }
-.bcc-rolecard[data-role='gate'] { background: var(--bcc-gate-soft); }
-.bcc-rolecard .bcc-badge {
-  background: var(--bcc-surface);
-}
-.bcc-rolecard p {
-  margin: 0.55rem 0 0;
-  color: var(--bcc-text);
-}
-
-/* Phase tiles */
-.bcc-tiles {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.bcc-tiles li { margin: 0; }
-.bcc-tile {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.15rem 0.85rem;
-  height: 100%;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--bcc-line);
-  border-radius: 14px;
-  background: var(--bcc-surface);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
-}
-.bcc-tile:hover {
-  border-color: var(--bcc-accent);
-  transform: translateY(-2px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bcc-tile:hover { transform: none; }
-}
-.bcc-tile__n {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 10px;
-  background: var(--bcc-code);
-  color: var(--bcc-ink);
-  font-family: var(--__sl-font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.bcc-tile:hover .bcc-tile__n {
-  background: var(--bcc-accent);
-  color: var(--bcc-on-accent);
-}
-.bcc-tile__title {
-  color: var(--bcc-ink);
-  font-family: var(--bcc-font-display);
-  font-weight: 600;
-  line-height: 1.3;
-}
-.bcc-tile__desc {
-  color: var(--bcc-muted);
-  font-size: var(--sl-text-sm);
-  line-height: 1.45;
 }

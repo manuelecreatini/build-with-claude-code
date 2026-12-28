@@ -23,7 +23,7 @@
   padding: 3px;
   border: 1px solid var(--bcc-line);
   border-radius: 10px;
-  background: var(--bcc-bg);
+  background: var(--bcc-code);
 }
 .bcc-seg button,
 .bcc-customize {
@@ -338,7 +338,7 @@ ul.bcc-pc__list li::before {
   margin: 0 -1.75rem;
   padding: 1rem 1.75rem;
   border-top: 1px solid var(--bcc-line);
-  background: var(--bcc-bg);
+  background: var(--bcc-code);
 }
 .bcc-panel__foot .bcc-button--ghost {
   padding-inline: 0.25rem;
@@ -489,7 +489,7 @@ html[data-level='expert'] :is(.bcc-why, .bcc-hood, .bcc-quiz) {
   padding: 0.85rem 1rem;
   border: 2px solid var(--bcc-line);
   border-radius: 12px;
-  background: var(--bcc-bg);
+  background: var(--bcc-code);
   transition: border-color 0.15s, background-color 0.15s;
 }
 .bcc-tc__side > * { margin: 0 !important; }
