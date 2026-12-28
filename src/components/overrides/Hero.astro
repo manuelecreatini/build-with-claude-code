@@ -1,0 +1,9 @@
+---
+/** The two homepages open with the 3D journey; any other hero page (the 404) keeps Starlight's hero. */
+import Default from '@astrojs/starlight/components/Hero.astro';
+import Journey from '../home/Journey.astro';
+
+const id = Astro.locals.starlightRoute.entry.id.replace(/\.mdx?$/, '');
+const isHome = ['', 'index', 'it', 'it/index'].includes(id);
+---
+{isHome ? <Journey /> : <Default />}

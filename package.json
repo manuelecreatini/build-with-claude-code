@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "split": "node scripts/split-playbook.mjs",
     "audit:content": "node scripts/content-audit.mjs",
-    "check:freshness": "node scripts/check-freshness.mjs"
+    "check:freshness": "node scripts/check-freshness.mjs",
+    "render:stills": "node scripts/render-stills.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",
@@ -27,7 +28,8 @@
     "astro-mermaid": "^2.2.0",
     "mermaid": "^12.3.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -39,9 +41,12 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "satori": "^0.63.2",
+    "sharp": "^0.35.6",
     "starlight-links-validator": "^0.27.0",
     "typescript": "^5.9.3",
+    "vite": "^8.4.6",
     "vitest": "^5.1.1"
   },
   "engines": {

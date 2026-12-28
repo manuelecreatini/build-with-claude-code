@@ -337,6 +337,29 @@ repeated. Nothing was copied from the site; each item is rewritten for this play
 - **README:** now covers the customizable guide and the CSP. `package.json` version 1.0.0.
 - **Checks:** content audit passes; 126/126 MDX pages compile; `astro check` 0 errors; Vitest 108; Playwright 54 (9 new CSP tests); 127 pages built; freshness 0 stale.
 
+### 3D workbench homepage (branch `claude/adoring-bardeen-56k9lr`, 2026-12-28)
+
+Replaces the homepage and colours of the "Workbench" redesign above; the fonts and guide panels stay.
+
+- **Idea:** the nine-phase path is the hero. One product (five vertical slices, each with
+  interface, logic, data and tests) is built on a bench while the visitor scrolls.
+- **Scene:** `src/scene/bench.ts` (three.js, no framework, draws only while something moves).
+  `src/scene/journey.ts` maps scroll position to a phase and loads the scene when the page is idle.
+  three.js is about 135 KB gzipped and is loaded on the two homepages only.
+- **Fallback:** still pictures in `public/scene/` when there is no GPU or WebGL, when the visitor
+  saves data, or when the WebGL context is lost. Without JavaScript the path is a plain list.
+  Reduced motion jumps between states instead of animating.
+- **Stills:** `npm run render:stills`. Phase headers (`overrides/PageTitle.astro`) and social cards
+  (`src/lib/og.ts`) use the same pictures.
+- **Data:** `src/data/path.ts` holds the phase and loop copy; `tests/unit/path.test.ts` checks gates
+  and times against the phase pages.
+- **Tokens:** `--bcc-field*`, `--bcc-paper*` and `--bcc-ease` in `src/styles/theme.css`.
+- **Removed:** `home/PhaseTiles.astro` and `home/Stat.astro`.
+- **CSP:** unchanged; nothing loads from another origin. `csp.spec.ts` also runs the 3D scene.
+- **Checks:** content audit passes; 126/126 MDX pages compile; `astro check` 0 errors; Vitest 131;
+  Playwright 61; 127 pages built. Not checked: a real GPU or a physical phone (the test browser
+  draws WebGL on the CPU).
+
 ## Gotchas
 
 - Astro 7's MDX compiler is `satteri`, not `@mdx-js/mdx`. `check-mdx.mjs` resolves it from

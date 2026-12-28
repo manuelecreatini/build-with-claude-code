@@ -16,6 +16,8 @@ An open-source, interactive playbook that guides anyone through building a digit
   expert), baseline or hardened security, and the tools you use (including whether your product
   calls an AI model). The pages show the steps that fit those choices; every option lists its
   pros and cons and which one is recommended.
+- **A 3D homepage.** One product is built on a workbench as you scroll through the nine phases.
+  Browsers without a GPU or JavaScript, and visitors who save data, get still pictures instead.
 - **Templates.** Ready-to-paste prompts and documents (T0–T15), plus a bonus set.
 - **A teaching layer.** Glossary tooltips, "why this step" notes, "under the hood" panels,
   concept pages (context window, CLAUDE.md, permissions, Git, tests, deploy…) and a short quiz
@@ -64,12 +66,14 @@ npm run dev          # http://localhost:4321
 | `node scripts/check-mdx.mjs` | Compiles every MDX page and reports the ones that fail. |
 | `npm run check:freshness` | Lists pages whose `lastVerified` date is more than 90 days old. A weekly GitHub Action runs it and keeps one "freshness" issue up to date. |
 | `npm run audit:content` | Checks that the generated pages still hold every heading, checkbox, callout, code block and glossary term of the sources, and that English and Italian match. |
+| `npm run render:stills` | Re-renders the workbench pictures in `public/scene/` from the 3D scene. Run it after changing `src/scene/bench.ts`. Set `CHROMIUM_PATH` to use a browser you already have. |
 
 ## How it is built
 
 [Astro](https://astro.build) + [Starlight](https://starlight.astro.build) for the docs, search
 and translations, with [React](https://react.dev) islands for the interactive tools and
-Mermaid for diagrams. It is deployed as static files on Vercel.
+Mermaid for diagrams. The homepage scene uses [three.js](https://threejs.org), served from the
+site itself and loaded only on the homepages. It is deployed as static files on Vercel.
 
 Most pages are **generated** from two Markdown sources by `scripts/split-playbook.mjs`:
 
@@ -93,7 +97,9 @@ scripts/              split script, teaching inserts, MDX checker
 src/content/docs/     pages (English at the root, Italian under it/)
 src/components/       Astro components used in pages (Role, GateCard, Term, ...)
 src/islands/          React tools (Wizard, Tracker, TemplateBuilder, BuildLoop, ContextMeter, Coach)
-src/data/             glossary, templates, quizzes, tools data
+src/scene/            the homepage's 3D workbench (three.js) and its scroll driver
+public/scene/         still pictures of the workbench, one per phase
+src/data/             glossary, path, templates, quizzes, tools data
 src/lib/              shared logic (i18n strings, storage, coach)
 tests/                unit/ (Vitest) and e2e/ (Playwright)
 ```

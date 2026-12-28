@@ -52,6 +52,7 @@ export default defineConfig({
         Footer: './src/components/overrides/Footer.astro',
         Head: './src/components/overrides/Head.astro',
         PageTitle: './src/components/overrides/PageTitle.astro',
+        Hero: './src/components/overrides/Hero.astro',
         LanguageSelect: './src/components/overrides/LanguageSelect.astro',
       },
       plugins: [starlightLinksValidator({ errorOnLocalLinks: false })],

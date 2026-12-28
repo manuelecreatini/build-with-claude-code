@@ -43,6 +43,8 @@ rewritten by the next run of the split script, so an edit made directly to it wi
 | Homepages, concept pages, tools pages | The `.mdx` file directly, in `src/content/docs/` and `src/content/docs/it/` | |
 | Interface text (buttons, labels, messages) | `src/lib/i18n.ts`, in both `en` and `it` | |
 | Start wizard rules | `src/data/wizard.ts` | |
+| The nine phases and the build loop on the homepage | `src/data/path.ts` (both locales) | `npm test` checks gates and times against the phase pages |
+| The 3D workbench | `src/scene/bench.ts` | `npm run render:stills`, then commit `public/scene/` |
 | Interactive tools | `src/islands/` (React) and `src/components/tools/` (Astro wrappers) | Add or update tests |
 
 The split script is idempotent: running it on an unchanged source produces no diff. Commit the

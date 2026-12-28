@@ -1,0 +1,15 @@
+---
+/** Links with a one-line description, separated by hairlines. */
+interface Props {
+  items: { title: string; description: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="bcc-links not-content">
+  {items.map((item) => (
+    <li>
+      <a href={item.href}>{item.title}</a>
+      <p>{item.description}</p>
+    </li>
+  ))}
+</ul>

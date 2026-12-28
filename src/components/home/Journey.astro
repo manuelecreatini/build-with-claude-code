@@ -1,0 +1,70 @@
+---
+/**
+ * Homepage hero and path in one: the text scrolls, the workbench stays in view and shows the
+ * product at the phase being read. Without JavaScript it is a plain page: the picture of the
+ * finished product and nine phases, each with its link. src/scene/journey.ts does the rest.
+ */
+import { LinkButton } from '@astrojs/starlight/components';
+import { PATH } from '~/data/path';
+import { PHASES, PHASE_SLUGS, pathFor } from '~/data/tools';
+import { fmt, localeFrom, t } from '~/lib/i18n';
+import { LAYERS } from '~/scene/layers';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const locale = localeFrom(Astro.currentLocale);
+const phases = PATH[locale].map((p, n) => ({ ...p, n, href: pathFor(locale, PHASE_SLUGS[PHASES[n]]) }));
+---
+<div class="bcc-journey not-content" data-journey>
+  <div class="bcc-journey__in">
+    <div class="hero bcc-journey__hero" data-stage="-1">
+      <h1 id="_top" data-page-title>{title}</h1>
+      <p class="tagline">{tagline}</p>
+      <div class="bcc-journey__actions">
+        {actions.map(({ text, link, variant, icon }) => (
+          <LinkButton href={link} variant={variant} icon={icon?.type === 'icon' ? icon.name : undefined}>{text}</LinkButton>
+        ))}
+      </div>
+    </div>
+
+    <div class="bcc-stage">
+      <div class="bcc-stage__view" aria-hidden="true">
+        <img src="/scene/goal.webp" width="1120" height="920" alt="" fetchpriority="high" />
+        <canvas></canvas>
+        {LAYERS.map((l) => <span class="bcc-stage__label" data-layer={l} hidden>{t(locale, `layer.${l}`)}</span>)}
+      </div>
+      <nav class="bcc-stage__rail" aria-label={t(locale, 'path.jump')}>
+        {phases.map((p) => (
+          <a href={`#path-${p.n}`} title={p.title}>
+            <span class="bcc-sr">{fmt(t(locale, 'path.phase'), { n: p.n })}: {p.title}</span>
+            <span aria-hidden="true">{p.n}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <section class="bcc-path" aria-labelledby="path">
+      <h2 id="path">{t(locale, 'path.heading')}</h2>
+      <p class="bcc-path__intro">{t(locale, 'path.intro')}</p>
+      <ol>
+        {phases.map((p) => (
+          <li id={`path-${p.n}`} data-stage={p.n}>
+            <p class="bcc-path__n">{fmt(t(locale, 'path.phase'), { n: p.n })}</p>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <dl>
+              <div><dt>{t(locale, 'path.output')}</dt><dd>{p.output}</dd></div>
+              <div><dt>{t(locale, 'path.time')}</dt><dd>{p.time}</dd></div>
+              <div><dt>{t(locale, 'path.gate')}</dt><dd>{p.gate ? <b>{p.gate}</b> : t(locale, 'path.noGate')}</dd></div>
+            </dl>
+            <a class="bcc-path__open" href={p.href}>{fmt(t(locale, 'path.open'), { n: p.n })}</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</div>
+<script>
+  import { startJourney } from '~/scene/journey';
+  document.querySelectorAll<HTMLElement>('[data-journey]').forEach(startJourney);
+</script>

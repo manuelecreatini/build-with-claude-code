@@ -343,7 +343,7 @@ dfn:target {
   padding: 0.45rem 0.75rem;
   border: 1px solid var(--bcc-line);
   border-radius: 10px;
-  background: var(--bcc-bg);
+  background: var(--bcc-code);
   color: var(--bcc-ink);
   font: inherit;
   transition: border-color 0.15s;
@@ -477,12 +477,13 @@ dfn:target {
 }
 .bcc-phase > summary {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
 .bcc-phase__count {
+  margin-inline-start: auto;
   font-weight: 400;
   font-size: var(--sl-text-sm);
   color: var(--sl-color-gray-3);
@@ -747,7 +748,7 @@ dfn:target {
   padding: 0.75rem 1rem;
   border: 1px solid var(--bcc-line);
   border-radius: 14px;
-  background: var(--bcc-bg);
+  background: var(--bcc-code);
 }
 .bcc-coach__turn--user {
   margin-inline-start: clamp(0rem, 8%, 3rem);

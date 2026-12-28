@@ -67,3 +67,17 @@ test('search works under the policy', async ({ page }) => {
   await expect(page.locator('dialog[open] .pagefind-ui__result').first()).toBeVisible({ timeout: 15_000 });
   expect(violations).toEqual([]);
 });
+
+test('the 3D bench runs under the policy', async ({ page }) => {
+  const violations = await withCsp(page);
+  // Test browsers draw WebGL on the CPU, which the page refuses on purpose (see journey.spec.ts).
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, attrs?: object) {
+      return original.call(this, type as 'webgl2', { ...attrs, failIfMajorPerformanceCaveat: false });
+    } as typeof original;
+  });
+  await page.goto('/');
+  await expect(page.locator('[data-journey]')).toHaveAttribute('data-scene', 'live', { timeout: 15_000 });
+  expect(violations).toEqual([]);
+});
