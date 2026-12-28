@@ -18,8 +18,8 @@ An open-source, interactive playbook that guides anyone through building a digit
   pros and cons and which one is recommended.
 - **A 3D homepage.** One product is built on a workbench as you scroll through the nine phases.
   Browsers without a GPU or JavaScript, and visitors who save data, get still pictures instead.
-- **What to install.** Matt Pocock's engineering skills, plus a checked set of design and 3D
-  skills: what each one does, when to use it, and what to look at before installing it.
+- **What to install.** Matt Pocock's engineering skills, plus design, 3D and motion skills and
+  design MCP servers: what each one does, what it costs, and what to look at before installing it.
 - **Templates.** Ready-to-paste prompts and documents (T0–T15), plus a bonus set.
 - **A teaching layer.** Glossary tooltips, "why this step" notes, "under the hood" panels,
   concept pages (context window, CLAUDE.md, permissions, Git, tests, deploy…) and a short quiz

@@ -1,0 +1,192 @@
+---
+# Generated from content-source/playbook.it.md by scripts/split-playbook.mjs. Edit the source, not this file.
+title: "Toolkit · Skill per il movimento e MCP di design"
+description: "Questa pagina serve ai prodotti in cui lo scroll racconta una storia o in cui il messaggio passa dalle immagini: landing page, lanci, portfolio. Uno…"
+lastVerified: 2026-12-28
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L2919
+sidebar:
+  order: 4
+---
+
+import Term from '~/components/Term.astro';
+
+Questa pagina serve ai prodotti in cui lo scroll racconta una storia o in cui il messaggio passa dalle immagini: landing page, lanci, portfolio. Uno strumento interno o una dashboard ne hanno bisogno di rado. Installa prima le [skill di design e 3D](/it/toolkit/design-skills/): il movimento migliora un buon layout e rende più faticoso uno debole.
+
+I comandi vengono dalla pagina di chi pubblica ciascuno strumento, letta il 28 dicembre 2026. A parte Figma, non abbiamo installato noi questi set: se un comando si comporta diversamente, segui la pagina dell'autore.
+
+## Da dove iniziare
+
+Non ti serve tutto quello che trovi qui sotto. Per un sito con animazioni legate allo scroll parti da questi, e aggiungi il resto quando ne senti la mancanza.
+
+| Esigenza | Inizia con |
+|---|---|
+| Animazioni legate allo scroll | `gsap-skills` |
+| Direzione visiva e revisione | `frontend-design` e `web-design-guidelines`, già nella pagina precedente |
+| Blocchi di interfaccia pronti | shadcn/ui |
+| Vedere come hanno risolto gli altri | Un solo server di riferimenti: Awwwards (gratis) o Mobbin (a pagamento) |
+| Immagini originali | Un solo server per i media: Recraft per illustrazioni e SVG, fal per un'ampia scelta di modelli |
+
+## Skill per movimento e stile
+
+| <Term id="skill">Skill</Term> | Cosa aggiunge | Pubblicata da |
+|---|---|---|
+| `gsap-skills` ★ | Otto skill su GSAP, la libreria di animazione: timeline, ScrollTrigger (scene bloccate e legate allo scroll), <Term id="plugin">plugin</Term>, React, prestazioni. | GreenSock, che sviluppa GSAP. Licenza MIT (circa 20.600 stelle) |
+| `scroll-experience` | Come strutturare un racconto a scroll: sezioni sticky, scroll orizzontale, livelli in parallasse, con GSAP, Framer Motion o solo CSS. Alcuni elenchi la chiamano `immersive-scroll-experience`; il nome da installare è questo. | Community, nel catalogo `sickn33/agentic-awesome-skills`. Licenza Apache 2.0 |
+| `ui-ux-pro-max` | Un database consultabile: 80 stili, 194 palette, 74 abbinamenti di font, più regole per le interfacce. Richiede Python 3. | Community, licenza MIT (circa 174.400 stelle) |
+| `frontend-design` ★ | Una direzione visiva precisa, così la pagina non sembra generata. | Anthropic: vedi [Skill di design e 3D](/it/toolkit/design-skills/) |
+| `web-design-guidelines` ★ | Una revisione del codice finito: layout responsive, accessibilità, movimento. | Vercel: vedi [Skill di design e 3D](/it/toolkit/design-skills/) |
+
+★ = set consigliato. Stelle su <Term id="git-github">GitHub</Term> come mostrate il 28 dicembre 2026.
+
+**PowerShell · skill per lo scroll, dalla cartella del progetto**
+```powershell
+npx skills@latest add greensock/gsap-skills --agent claude-code
+npx skills@latest add sickn33/agentic-awesome-skills --skill scroll-experience --agent claude-code
+```
+
+**PowerShell · UI/UX Pro Max, una volta per PC**
+```powershell
+claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+```
+
+GSAP è gratuita, anche per uso commerciale, con tutti i suoi plugin. La licenza esclude un caso: costruire uno strumento di animazione no-code in concorrenza con Webflow, che possiede GSAP.
+
+Per un effetto semplice, come una dissolvenza durante lo scroll, chiedi prima il solo CSS (`animation-timeline`). Funziona nelle versioni attuali di tutti i principali browser da ottobre 2026; a quelle più vecchie serve una versione senza animazione.
+
+## Componenti animati e sfondi
+
+Queste due sono librerie, non skill: codice che entra nel tuo prodotto.
+
+| Libreria | Cosa aggiunge | Licenza |
+|---|---|---|
+| React Bits | Componenti React e sfondi animati, da aggiungere uno alla volta. | MIT con Commons Clause: va bene in un sito commerciale, ma non puoi rivendere o ridistribuire i componenti. |
+| Paper Shaders | Sfondi disegnati dalla scheda grafica: gradienti, metallo liquido, dithering. | Apache 2.0 |
+
+**PowerShell · un componente React Bits e Paper Shaders**
+```powershell
+npx shadcn@latest add @react-bits/SplitText-TS-TW
+npm i @paper-design/shaders-react
+```
+
+React Bits richiede un progetto in cui shadcn/ui è già configurato. Non eseguire `npm install react-bits`: su <Term id="nodejs-npm-npx">npm</Term> quel nome appartiene a un pacchetto che non c'entra, fermo al 2022.
+
+## Server MCP per riferimenti, layout e media
+
+| Server | Cosa può farci Claude | Costo |
+|---|---|---|
+| **Riferimenti** |  |  |
+| Awwwards <Term id="mcp">MCP</Term> | Cercare siti premiati, vederne gli screenshot, studiare il ritmo di una pagina. Progetto della community, non di Awwwards. Richiede Node.js 22.13 o successivo. | Gratis, senza account |
+| Mobbin | Cercare schermate e flussi di app reali. | Piano Mobbin a pagamento (Pro, Team o Enterprise) |
+| **Layout** |  |  |
+| Figma | Leggere i tuoi design e trasformarli in codice; scrivere sul canvas. | Tutti i piani. Posti View o Collab: 20 chiamate al mese. Per scrivere fuori dalle bozze serve un posto Full |
+| Paper | Leggere e modificare un canvas di design fatto di HTML e CSS. Richiede l'app Paper Desktop. | Free: 100 chiamate a settimana. Pro: 20 USD al mese |
+| shadcn/ui | Sfogliare e installare componenti, compresi quelli di React Bits. | Gratis, componenti pubblici |
+| 21st.dev (prima Magic) | Cercare sezioni, componenti e icone già pronti. | Ricerca gratis, 2 sblocchi al giorno. Piano a pagamento da 10 USD al mese, con fatturazione annuale |
+| **Immagini e video** |  |  |
+| Recraft | Illustrazioni, icone e file SVG modificabili. | Free: 30 crediti al giorno, fino a 100 al mese |
+| fal | Molti modelli per immagini e video dietro un solo server. | Server gratis; paghi ogni generazione |
+| OpenArt | Immagini e video. | Crediti OpenArt |
+| Higgsfield | Immagini e video, con skill proprie. | Account Higgsfield; controlla il prezzo sul loro sito |
+
+**PowerShell · riferimenti**
+```powershell
+claude mcp add awwwards -- npx -y awwwards-mcp
+```
+
+Mobbin consiglia di aggiungere il suo plugin nell'app Claude o su claude.ai, poi di accedere da Claude Code con `/mcp`. Se usi solo il <Term id="cli-terminale">terminale</Term>:
+
+**PowerShell · Mobbin, solo terminale**
+```powershell
+claude plugin marketplace add mobbin/skills
+claude plugin install mobbin@mobbin
+```
+
+**PowerShell · layout**
+```powershell
+claude plugin install figma@claude-plugins-official
+claude plugin marketplace add paper-design/agent-plugins
+claude plugin install paper-desktop@paper
+npx shadcn@latest mcp init --client claude
+npx -y @21st-dev/cli@latest setup
+```
+
+**PowerShell · immagini e video**
+```powershell
+claude mcp add --transport http recraft https://mcp.recraft.ai/mcp
+claude mcp add --transport http fal https://mcp.fal.ai/mcp-relay
+```
+
+Dopo ognuno apri una nuova sessione, scrivi `/mcp` e accedi dove richiesto. OpenArt e Higgsfield hanno un proprio programma di installazione: segui [https://openart.ai/mcp](https://openart.ai/mcp) e [https://higgsfield.ai/mcp](https://higgsfield.ai/mcp).
+
+:::danger[Prima di collegare un server]
+- **Quando lavora, costa.** I server per immagini e video consumano crediti a ogni generazione. Chiedi prima a Claude il costo e fissa un limite.
+- **È codice di altri.** Awwwards MCP, `scroll-experience` e `ui-ux-pro-max` vengono dalla community. Il catalogo stesso classifica `scroll-experience` come `risk: critical`. Leggi i file prima di installare.
+- **I riferimenti servono a studiare.** Prendi il ritmo e la struttura, non il design, i testi o le immagini di un altro sito. Per le immagini generate, controlla cosa permette il tuo piano per l'uso commerciale.
+:::
+
+## Dai numeri, non aggettivi
+
+"Rendilo cinematografico" lascia ogni decisione al caso. I numeri si possono controllare e cambiare. Questi sono i nostri valori di partenza, non uno standard: correggili sulla pagina vera.
+
+| Impostazione | Cosa controlla | Parti da |
+|---|---|---|
+| Durata del blocco (pin) | Per quanto una sezione resta ferma mentre il visitatore scorre. | Una schermata di scroll per passo (`end: "+=100%"`) |
+| `scrub` | Quanti secondi impiega l'animazione a raggiungere lo scroll. | Da 0,5 a 1 |
+| Stagger | Il ritardo tra un elemento e il successivo. | Da 0,05 a 0,1 secondi |
+| Entrata | Da quale distanza e in quanto tempo entra un elemento. | Da 16 a 32 px in 0,4–0,6 secondi |
+| Parallasse | Quanto più lentamente si muove lo sfondo. | Dal 10 al 20% |
+
+```text
+Build the "How it works" section as one pinned scroll scene with GSAP ScrollTrigger.
+- 3 steps, pinned for 3 screens of scroll (end: "+=300%"), scrub: 0.8.
+- Each step: text enters from 24 px below with opacity, stagger 0.08 s.
+- Background layer moves 15% slower than the text.
+- Animate only transform and opacity.
+- Under 768 px: no pin, the steps are stacked.
+- prefers-reduced-motion: no movement, all content visible.
+Show me the plan before writing code.
+```
+
+## Prima scrivi le regole: DESIGN.md
+
+Senza un sistema scritto, ogni sessione ne inventa uno un po' diverso. Tieni un file `DESIGN.md` nella cartella principale del progetto e citalo in `CLAUDE.md`, così Claude lo legge prima di toccare l'interfaccia.
+
+Google pubblica un formato aperto per questo file, ancora in versione alpha: colori, caratteri, spaziature, angoli, movimento e componenti come valori, seguiti dalle ragioni in testo semplice. Un comando segnala riferimenti rotti e contrasto insufficiente.
+
+```text
+Create DESIGN.md in the project root from the visual direction we approved.
+Use the google-labs-code/design.md format. Include colours, typography, spacing,
+components and a motion section: durations, easings, stagger, scrub, pin lengths,
+and what happens with prefers-reduced-motion. Add one line to CLAUDE.md: read
+DESIGN.md before any interface change. Do not change the interface yet.
+```
+
+**PowerShell · controlla il file**
+```powershell
+npx @google/design.md lint DESIGN.md
+```
+
+## Controlla i fotogrammi, non solo il codice
+
+Il codice può essere corretto mentre lo scroll va a scatti. Nel passo 4 del build loop chiedi le prove:
+
+```text
+Check the scroll scene in a real browser with Playwright.
+1. Take screenshots at 0, 25, 50, 75 and 100% of the scene, at 1440 px and 390 px.
+2. Look at each one: overlaps, cut text, empty screens, jumps between two frames.
+3. Repeat with reduced motion turned on: all the content must be readable.
+4. Measure layout shift (CLS) and report the number.
+Fix what you find, then show me the before and after screenshots.
+```
+
+Per Google una pagina è buona con un CLS (spostamento del layout) di 0,1 o meno e una risposta ai clic (INP) di 200 millisecondi o meno. Poi scorri tu la pagina su un telefono di fascia media: nessuno screenshot mostra che sensazione dà.
+
+## Cosa evitare
+
+- **Prendere il controllo dello scroll.** Anima ciò che appare, ma lascia che la pagina si muova alla velocità del visitatore.
+- **Animare dimensioni o posizione.** Cambiare `width`, `height`, `top` o `left` costringe il browser a rifare il layout a ogni fotogramma. Usa `transform` e `opacity`.
+- **Media pesanti in cima.** Comprimi video e immagini, mostra prima un'immagine fissa e carica il resto quando serve. Altrimenti la decodifica blocca lo scroll.
+- **Due librerie di animazione nella stessa pagina.** Scegli GSAP o Framer Motion (oggi si chiama Motion).
+- **Server lasciati collegati.** Rimuovi quelli che non usi più con `claude mcp remove <nome>`.
+- **Vecchi nomi di pacchetto.** `@21st-dev/magic` resta solo per le vecchie configurazioni, e UI/UX Pro Max considera superato il suo vecchio pacchetto `uipro-cli`. Usa i comandi di questa pagina.

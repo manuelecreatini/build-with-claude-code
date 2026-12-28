@@ -59,6 +59,10 @@
         {
           "id": "s1-5",
           "text": "Website or web app: `web-design-guidelines` skill in the project; three.js skills only if you need 3D."
+        },
+        {
+          "id": "s1-6",
+          "text": "Scroll animations: `gsap-skills` in the project; only the design MCPs you will use, with a spending limit."
         }
       ]
     },
@@ -152,6 +156,10 @@
         {
           "id": "s4-5",
           "text": "**G3** spec v1.0 approved; commit."
+        },
+        {
+          "id": "s4-6",
+          "text": "If the product has an interface: `DESIGN.md` written, checked and mentioned in `CLAUDE.md`."
         }
       ]
     },

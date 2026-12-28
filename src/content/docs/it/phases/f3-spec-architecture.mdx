@@ -3,7 +3,7 @@
 title: "Fase 3 · Specifica finale e architettura tecnica"
 description: "Trasformare decisioni e spec preliminare in un'unica fonte di verità: cosa costruiamo, come, con quali limiti e cosa resta fuori."
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L870
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L871
 phase: F3
 ---
 
@@ -104,6 +104,7 @@ Se l'aspetto o il comportamento dell'interfaccia sono ancora incerti, chiudili p
 - **Mockup visivi**: `/design <brief>` <Role as="bundled" /> in Claude Code (o la funzione Design nell'app Claude) crea schermate e flussi come tavole modificabili, esportabili in PNG o PDF. Richiede una sessione in cui gli artifact sono disponibili.
 - **Prototipi di comportamento**: `/prototype` <Role as="pocock" /> costruisce un prototipo usa-e-getta, un singolo file HTML per domande di stato e logica oppure varianti di interfaccia molto diverse tra loro, alternabili da una sola pagina (quest'ultima modalità richiede che esista già il codice dell'app).
 - **Direzione visiva**: `frontend-design` <Role as="integration" /> propone palette, tipografia e layout prima del codice; `/design:design-critique` <Role as="integration" /> ti dice poi cosa non funziona in un mockup o in uno screenshot. Per il prompt e la sequenza completa vedi [Skill di design e 3D](/it/toolkit/design-skills/).
+- **Regole scritte**: salva la direzione approvata in `DESIGN.md`, con colori, caratteri, spaziature e movimento, così ogni sessione parte dagli stessi valori. Formato, prompt e strumenti per trovare riferimenti sono in [Skill per il movimento e MCP di design](/it/toolkit/motion-and-media/).
 
 Allega i risultati alla spec (sezione UI/UX) o alla issue pertinente.
 

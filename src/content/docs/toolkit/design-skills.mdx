@@ -3,7 +3,7 @@
 title: "Toolkit · Design and 3D skills"
 description: "Matt Pocock's skills cover the engineering: they decide, specify, build and review. They do not teach Claude to make a product that looks and reads well.…"
 lastVerified: 2026-12-28
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L2789
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L2791
 sidebar:
   order: 3
 ---
@@ -102,7 +102,7 @@ typography, layout and the one element people will remember. Explain why each
 one fits our users. Do not write code until I choose.
 ```
 
-2. Turn the chosen direction into rules: `/design:design-system` to define colours, type, spacing and components, saved in `docs/`.
+2. Turn the chosen direction into rules: `/design:design-system` to define colours, type, spacing and components, saved in `DESIGN.md` (see [Motion skills and design MCPs](/toolkit/motion-and-media/)).
 3. Build one screen at a time in the build loop, starting from those rules.
 4. Review every finished screen on desktop and mobile: `/web-design-guidelines` on the changed files, `/design:design-critique` on a screenshot.
 5. Before launch, run `/design:accessibility-review` on the main journeys.
@@ -125,7 +125,7 @@ Test on a real mid-range phone, not only on your computer.
 ## What to avoid
 
 - **Installing everything.** The name and description of every skill take up context in every session. Keep the 3D set in the projects that use it, and run `/skill-doctor` to see what each skill costs.
-- **Two guides for the same job.** Impeccable (`pbakaus/impeccable`, Apache 2.0 licence, about 132,000 stars) is a popular alternative to `frontend-design`: 24 commands, plus an automatic check after every edit to an interface file. Choose one of the two, or you will get conflicting advice.
+- **Two guides for the same job.** Impeccable (`pbakaus/impeccable`, Apache 2.0 licence, about 132,000 stars) is a popular alternative to `frontend-design`: 24 commands, plus an automatic check after every edit to an interface file. Choose one of the two, or you will get conflicting advice. `ui-ux-pro-max`, on the next page, works better as a catalogue of palettes and fonts than as a second guide.
 - **The same skill twice.** Anthropic's `example-skills` plugin also contains `frontend-design`: that is why the command above installs only the two skills you need.
 - **Old guides that mention `claude-plugins-community`.** Its README says the repository is deprecated and will be deleted. Look for plugins in the official marketplace or on claude.ai/plugins.
 

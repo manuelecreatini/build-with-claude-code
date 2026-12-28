@@ -3,7 +3,7 @@
 title: "Phase 3 · Final spec and technical architecture"
 description: "Turn decisions and the preliminary spec into a single source of truth: what we build, how, within which limits and what stays out."
 lastVerified: 2026-11-12
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L870
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.en.md?plain=1#L871
 phase: F3
 ---
 
@@ -104,6 +104,7 @@ If the look or behaviour of the interface is still uncertain, settle it before g
 - **Visual mockups**: `/design <brief>` <Role as="bundled" /> in Claude Code (or the Design feature in the Claude app) creates screens and flows as editable boards, exportable to PNG or PDF. It requires a session where artifacts are available.
 - **Behaviour prototypes**: `/prototype` <Role as="pocock" /> builds a throwaway prototype, either a single HTML file for state and logic questions or very different interface variants you can switch between from one page (this last mode requires the app's code to exist already).
 - **Visual direction**: `frontend-design` <Role as="integration" /> proposes palette, typography and layout before the code; `/design:design-critique` <Role as="integration" /> then tells you what doesn't work in a mockup or screenshot. For the prompt and the full sequence see [Design and 3D skills](/toolkit/design-skills/).
+- **Written rules**: save the approved direction in `DESIGN.md`, with colours, type, spacing and motion, so every session starts from the same values. Format, prompt and tools for finding references are in [Motion skills and design MCPs](/toolkit/motion-and-media/).
 
 Attach the results to the spec (UI/UX section) or to the relevant issue.
 

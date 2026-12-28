@@ -4,7 +4,7 @@
 
 *Operational playbook · Version 1.0 · November 2026*
 
-**What's inside.** Nine phases from idea to post-launch · an eight-step build loop · 15 ready-to-use templates and prompts · a verified toolkit (Claude Code, Matt Pocock's skills, design and 3D skills, integrations) · a master checklist · a one-page quick reference.
+**What's inside.** Nine phases from idea to post-launch · an eight-step build loop · 15 ready-to-use templates and prompts · a verified toolkit (Claude Code, Matt Pocock's skills, design, 3D and motion skills, integrations) · a master checklist · a one-page quick reference.
 
 Primary sources: the official Claude Code documentation (code.claude.com) and the `mattpocock/skills` repository, checked on 11–12 November 2026. Prices and limits of third-party services were checked on the same dates: they change often, so check them again before you buy.
 
@@ -35,6 +35,7 @@ Primary sources: the official Claude Code documentation (code.claude.com) and th
   - [Toolkit · Tools by function](#toolkit--tools-by-function)
   - [Toolkit · Matt Pocock's skills](#toolkit--matt-pococks-skills)
   - [Toolkit · Design and 3D skills](#toolkit--design-and-3d-skills)
+  - [Toolkit · Motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps)
   - [Toolkit · Claude Code commands and integrations](#toolkit--claude-code-commands-and-integrations)
 - **[Part V · Checklist and quick reference](#part-v--checklist-and-quick-reference)**
   - [Checklist · Master project checklist](#checklist--master-project-checklist)
@@ -54,7 +55,7 @@ It is written for people who are good with AI tools but do not have a software e
 - **Part I — The method.** Executive overview, visual workflow, who does what between you and Claude.
 - **Part II — The nine phases (F0–F8).** For each phase: a summary card (goal, input, output, tools, gate, typical time), step-by-step actions with the exact commands, expected outputs, the *Definition of Done* and the most common mistakes.
 - **Part III — Templates and SOPs.** The 15 core templates (T1–T15) plus the project `CLAUDE.md` (T0) and four bonus files (ADR, STATUS, pull request, bug report).
-- **Part IV — Toolkit and skills.** Tools by function, Matt Pocock's skills one by one, the design and 3D skills, Claude Code's native commands and external integrations, with a clear line between what is included and what you need to install.
+- **Part IV — Toolkit and skills.** Tools by function, Matt Pocock's skills one by one, the design, 3D and motion skills, Claude Code's native commands and external integrations, with a clear line between what is included and what you need to install.
 - **Part V — Checklist and quick reference.** The master checklist and the one-page quick reference.
 - **Appendices.** Minimal glossary and sources with their verification date.
 
@@ -410,7 +411,7 @@ claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install design@knowledge-work-plugins
 ```
 
-Two more sets go in the single project, once you have created it (0.7): Vercel's interface review for every website or web app, and the three.js skills only if you need 3D. The commands, what each skill does and what to check before installing are in [Design and 3D skills](#toolkit--design-and-3d-skills).
+Two more sets go in the single project, once you have created it (0.7): Vercel's interface review for every website or web app, and the three.js skills only if you need 3D. The commands, what each skill does and what to check before installing are in [Design and 3D skills](#toolkit--design-and-3d-skills). For scroll animations, reference libraries and image generation, continue with [Motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps).
 
 ### 0.7 Create the project and the repository (every new project)
 
@@ -938,6 +939,7 @@ If the look or behaviour of the interface is still uncertain, settle it before g
 - **Visual mockups**: `/design <brief>` **[BUNDLED SKILL]** in Claude Code (or the Design feature in the Claude app) creates screens and flows as editable boards, exportable to PNG or PDF. It requires a session where artifacts are available.
 - **Behaviour prototypes**: `/prototype` **[MATT POCOCK SKILL]** builds a throwaway prototype, either a single HTML file for state and logic questions or very different interface variants you can switch between from one page (this last mode requires the app's code to exist already).
 - **Visual direction**: `frontend-design` **[INTEGRATION]** proposes palette, typography and layout before the code; `/design:design-critique` **[INTEGRATION]** then tells you what doesn't work in a mockup or screenshot. For the prompt and the full sequence see [Design and 3D skills](#toolkit--design-and-3d-skills).
+- **Written rules**: save the approved direction in `DESIGN.md`, with colours, type, spacing and motion, so every session starts from the same values. Format, prompt and tools for finding references are in [Motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps).
 
 Attach the results to the spec (UI/UX section) or to the relevant issue.
 
@@ -1282,7 +1284,7 @@ A regression[^33] is found by running the *whole* suite, not just the new tests:
 - `/code-review` **[BUNDLED SKILL]**: looks for correctness bugs in the current diff; it accepts an effort level and `--fix` to apply the fixes. The `ultra` level starts a multi-agent review in the cloud (3 free runs with Pro and Max, then credits).
 - `/simplify` **[BUNDLED SKILL]**: four agents in parallel look for simplifications and reuse; it doesn't look for bugs.
 - `/security-review` **[BUILT-IN]**: analyses the branch's changes against the remote's main branch looking for vulnerabilities. Mandatory in phases that touch login, permissions, payments or personal data.
-- `/web-design-guidelines` and `/design:accessibility-review` **[INTEGRATION]**: in phases that change the interface, the first checks the code against a list of rules, the second checks contrast, keyboard and screen readers. You install them: see [Design and 3D skills](#toolkit--design-and-3d-skills).
+- `/web-design-guidelines` and `/design:accessibility-review` **[INTEGRATION]**: in phases that change the interface, the first checks the code against a list of rules, the second checks contrast, keyboard and screen readers. You install them: see [Design and 3D skills](#toolkit--design-and-3d-skills). If the phase adds animations, also ask for the screenshots described in [Motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps).
 
 #### Manual testing
 
@@ -2715,7 +2717,7 @@ S1 critical | S2 major | S3 minor | S4 cosmetic
 
 # Part IV · Toolkit and skills
 
-*Tools by function, Matt Pocock's skills, design and 3D skills, Claude Code's built-in commands and external integrations.*
+*Tools by function, Matt Pocock's skills, design, 3D and motion skills, Claude Code's built-in commands and external integrations.*
 
 ## Toolkit · Tools by function
 
@@ -2729,7 +2731,7 @@ The right tool for each function, with its role in the playbook and costs verifi
 | AI development | **Claude Code** (CLI, VS Code, desktop app, web), Matt Pocock's skills, bundled skills, subagents, plan mode | The whole build loop. | Pro 20 USD a month (17 billed annually); Max from 100 USD a month. |
 | Version control | **Git** + **GitHub**; GitHub Desktop as an optional graphical interface | Project history, one branch per phase, pull requests. | Free. |
 | Database | **Supabase** (Postgres, Auth, Storage, RLS), Supabase CLI for migrations, MCP connector; alternative: Neon | Data, sign-in, files; versioned migrations. | Free: 2 active projects, paused after a week of inactivity. Pro from 25 USD a month with daily backups (7 days). |
-| UI/UX and prototypes | **`/design`** (Claude Design), `/prototype`, [design skills](#toolkit--design-and-3d-skills) (`frontend-design`, `design`), shadcn/ui + Tailwind CSS; Figma optional | Mockups in Phase 3, interface variants, component system. | Included or open source. |
+| UI/UX and prototypes | **`/design`** (Claude Design), `/prototype`, [design skills](#toolkit--design-and-3d-skills) (`frontend-design`, `design`), [motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps), shadcn/ui + Tailwind CSS; Figma optional | Mockups in Phase 3, interface variants, component system. | Included or open source. |
 | Testing and debugging | **Vitest**, **Playwright**, Testing Library; Claude in Chrome; `/run`, `/verify`, `/debug`, `/diagnosing-bugs`; Lighthouse, axe DevTools | Test pyramid, assisted manual testing, bug diagnosis, accessibility. | Open source or included. |
 | Deploy and hosting | **Vercel**, **GitHub Actions**, registrar (Cloudflare, Namecheap), Expo EAS for mobile | Previews per pull request, production, CI/CD, domain. | Vercel Hobby free for non-commercial use only; Pro 20 USD per user a month. GitHub Actions: 2,000 minutes a month on private repositories (Free). |
 | Monitoring and analytics | **Sentry**, **PostHog**, Vercel Analytics and Speed Insights, UptimeRobot or Better Stack | Errors, funnels, session recordings, feature flags, performance, uptime. | Sentry Developer: 1 user, 5,000 errors a month. PostHog free every month: 1 million events, 5,000 recordings, 1 million flag requests, 100,000 exceptions. |
@@ -2882,7 +2884,7 @@ typography, layout and the one element people will remember. Explain why each
 one fits our users. Do not write code until I choose.
 ```
 
-2. Turn the chosen direction into rules: `/design:design-system` to define colours, type, spacing and components, saved in `docs/`.
+2. Turn the chosen direction into rules: `/design:design-system` to define colours, type, spacing and components, saved in `DESIGN.md` (see [Motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps)).
 3. Build one screen at a time in the build loop, starting from those rules.
 4. Review every finished screen on desktop and mobile: `/web-design-guidelines` on the changed files, `/design:design-critique` on a screenshot.
 5. Before launch, run `/design:accessibility-review` on the main journeys.
@@ -2905,7 +2907,7 @@ Test on a real mid-range phone, not only on your computer.
 ### What to avoid
 
 - **Installing everything.** The name and description of every skill take up context in every session. Keep the 3D set in the projects that use it, and run `/skill-doctor` to see what each skill costs.
-- **Two guides for the same job.** Impeccable (`pbakaus/impeccable`, Apache 2.0 licence, about 132,000 stars) is a popular alternative to `frontend-design`: 24 commands, plus an automatic check after every edit to an interface file. Choose one of the two, or you will get conflicting advice.
+- **Two guides for the same job.** Impeccable (`pbakaus/impeccable`, Apache 2.0 licence, about 132,000 stars) is a popular alternative to `frontend-design`: 24 commands, plus an automatic check after every edit to an interface file. Choose one of the two, or you will get conflicting advice. `ui-ux-pro-max`, on the next page, works better as a catalogue of palettes and fonts than as a second guide.
 - **The same skill twice.** Anthropic's `example-skills` plugin also contains `frontend-design`: that is why the command above installs only the two skills you need.
 - **Old guides that mention `claude-plugins-community`.** Its README says the repository is deprecated and will be deleted. Look for plugins in the official marketplace or on claude.ai/plugins.
 
@@ -2913,6 +2915,190 @@ Test on a real mid-range phone, not only on your computer.
 > **Connectors that ask you to sign in**
 >
 > The `design` plugin also lists connectors for Slack, Figma, Linear, Asana, Atlassian, Notion and Intercom. They appear in `/mcp` as not connected. You can ignore them: the skills work with a screenshot or a description. Connect only the services you use.
+
+## Toolkit · Motion skills and design MCPs
+
+This page is for products where scrolling tells a story or where visuals carry the message: landing pages, launches, portfolios. An internal tool or a dashboard rarely needs it. Install the [design and 3D skills](#toolkit--design-and-3d-skills) first: motion makes a good layout better, and a weak one more tiring.
+
+The commands come from each publisher's own page, read on 28 December 2026. Apart from Figma, we have not installed these sets ourselves, so follow the publisher's page if a command behaves differently.
+
+### Where to start
+
+You don't need everything below. For a site with scroll animations, begin with these and add the rest when you miss it.
+
+| Need | Start with |
+|---|---|
+| Animations tied to scrolling | `gsap-skills` |
+| Visual direction and review | `frontend-design` and `web-design-guidelines`, already in the previous page |
+| Ready-made interface blocks | shadcn/ui |
+| Seeing how others solved it | One reference server: Awwwards (free) or Mobbin (paid) |
+| Original images | One media server: Recraft for illustrations and SVG, fal for a wide choice of models |
+
+### Skills for motion and style
+
+| Skill | What it adds | Published by |
+|---|---|---|
+| `gsap-skills` ★ | Eight skills on GSAP, the animation library: timelines, ScrollTrigger (pinned and scroll-linked scenes), plugins, React, performance. | GreenSock, who make GSAP. MIT licence (about 20,600 stars) |
+| `scroll-experience` | How to structure a scroll story: sticky sections, horizontal scroll, parallax layers, with GSAP, Framer Motion or plain CSS. Some lists call it `immersive-scroll-experience`; this is the name to install. | Community, in the `sickn33/agentic-awesome-skills` catalogue. Apache 2.0 licence |
+| `ui-ux-pro-max` | A searchable database: 80 styles, 194 palettes, 74 font pairings, plus interface rules. Needs Python 3. | Community, MIT licence (about 174,400 stars) |
+| `frontend-design` ★ | A deliberate visual direction, so the page doesn't look generated. | Anthropic: see [Design and 3D skills](#toolkit--design-and-3d-skills) |
+| `web-design-guidelines` ★ | A review of the finished code: responsive layout, accessibility, motion. | Vercel: see [Design and 3D skills](#toolkit--design-and-3d-skills) |
+
+★ = recommended set. GitHub stars as shown on 28 December 2026.
+
+**PowerShell · scroll skills, from the project folder**
+```powershell
+npx skills@latest add greensock/gsap-skills --agent claude-code
+npx skills@latest add sickn33/agentic-awesome-skills --skill scroll-experience --agent claude-code
+```
+
+**PowerShell · UI/UX Pro Max, once per computer**
+```powershell
+claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+```
+
+GSAP itself is free, commercial use included, with all its plugins. The licence excludes one case: building a no-code animation tool that competes with Webflow, which owns GSAP.
+
+For a simple effect, such as a fade while scrolling, ask for plain CSS first (`animation-timeline`). It has worked in the current versions of all major browsers since October 2026; older ones need a version without the animation.
+
+### Animated components and backgrounds
+
+These two are libraries, not skills: code that goes into your product.
+
+| Library | What it adds | Licence |
+|---|---|---|
+| React Bits | Animated React components and backgrounds, added one at a time. | MIT with Commons Clause: fine in a commercial site, but you can't resell or redistribute the components. |
+| Paper Shaders | Backgrounds drawn by the graphics card: gradients, liquid metal, dithering. | Apache 2.0 |
+
+**PowerShell · one React Bits component and Paper Shaders**
+```powershell
+npx shadcn@latest add @react-bits/SplitText-TS-TW
+npm i @paper-design/shaders-react
+```
+
+React Bits needs a project where shadcn/ui is already set up. Don't run `npm install react-bits`: on npm that name belongs to an unrelated package, last updated in 2022.
+
+### MCP servers for references, layout and media
+
+| Server | What Claude can do with it | Cost |
+|---|---|---|
+| **References** |  |  |
+| Awwwards MCP | Search award-winning sites, see screenshots, study the pace of a page. Community project, not made by Awwwards. Needs Node.js 22.13 or later. | Free, no account |
+| Mobbin | Search screens and flows from real apps. | Paid Mobbin plan (Pro, Team or Enterprise) |
+| **Layout** |  |  |
+| Figma | Read your designs and turn them into code; write to the canvas. | Every plan. View or Collab seats: 20 calls a month. Writing outside drafts needs a Full seat |
+| Paper | Read and change a design canvas made of HTML and CSS. Needs the Paper Desktop app. | Free: 100 calls a week. Pro: 20 USD a month |
+| shadcn/ui | Browse and install components, React Bits included. | Free, public components |
+| 21st.dev (formerly Magic) | Search ready-made sections, components and icons. | Free search, 2 unlocks a day. Paid plan from 10 USD a month, billed yearly |
+| **Images and video** |  |  |
+| Recraft | Illustrations, icons and editable SVG files. | Free: 30 credits a day, up to 100 a month |
+| fal | Many image and video models behind one server. | Free server; you pay for each generation |
+| OpenArt | Images and video. | OpenArt credits |
+| Higgsfield | Images and video, with its own skills. | Higgsfield account; check the price on their site |
+
+**PowerShell · references**
+```powershell
+claude mcp add awwwards -- npx -y awwwards-mcp
+```
+
+Mobbin recommends adding its plugin in the Claude app or on claude.ai, then signing in from Claude Code with `/mcp`. If you only use the terminal:
+
+**PowerShell · Mobbin, terminal only**
+```powershell
+claude plugin marketplace add mobbin/skills
+claude plugin install mobbin@mobbin
+```
+
+**PowerShell · layout**
+```powershell
+claude plugin install figma@claude-plugins-official
+claude plugin marketplace add paper-design/agent-plugins
+claude plugin install paper-desktop@paper
+npx shadcn@latest mcp init --client claude
+npx -y @21st-dev/cli@latest setup
+```
+
+**PowerShell · images and video**
+```powershell
+claude mcp add --transport http recraft https://mcp.recraft.ai/mcp
+claude mcp add --transport http fal https://mcp.fal.ai/mcp-relay
+```
+
+After each one, open a new session, type `/mcp` and sign in where asked. OpenArt and Higgsfield have their own installers: follow <https://openart.ai/mcp> and <https://higgsfield.ai/mcp>.
+
+> [!CAUTION]
+> **Before you connect a server**
+>
+> - **It costs money when it works.** Image and video servers spend credits at every generation. Ask Claude for the cost first and set a limit.
+> - **It is somebody else's code.** Awwwards MCP, `scroll-experience` and `ui-ux-pro-max` come from the community. The catalogue itself labels `scroll-experience` as `risk: critical`. Read the files before you install.
+> - **References are for studying.** Take rhythm and structure, not another site's design, text or images. For generated images, check what your plan allows for commercial use.
+
+### Say numbers, not adjectives
+
+"Make it cinematic" leaves every decision to chance. Numbers can be checked and changed. These are our starting values, not a standard: adjust them on the real page.
+
+| Setting | What it controls | Start from |
+|---|---|---|
+| Pin length | How long a section stays still while the visitor scrolls. | One screen of scroll per step (`end: "+=100%"`) |
+| `scrub` | How many seconds the animation takes to catch up with the scroll. | 0.5 to 1 |
+| Stagger | The delay between one element and the next. | 0.05 to 0.1 seconds |
+| Entrance | How far and how fast an element comes in. | 16 to 32 px in 0.4 to 0.6 seconds |
+| Parallax | How much slower the background moves. | 10 to 20% |
+
+```text
+Build the "How it works" section as one pinned scroll scene with GSAP ScrollTrigger.
+- 3 steps, pinned for 3 screens of scroll (end: "+=300%"), scrub: 0.8.
+- Each step: text enters from 24 px below with opacity, stagger 0.08 s.
+- Background layer moves 15% slower than the text.
+- Animate only transform and opacity.
+- Under 768 px: no pin, the steps are stacked.
+- prefers-reduced-motion: no movement, all content visible.
+Show me the plan before writing code.
+```
+
+### Write the rules down first: DESIGN.md
+
+Without a written system, every session invents a slightly different one. Keep a `DESIGN.md` file in the project's main folder and mention it in `CLAUDE.md`, so Claude reads it before touching the interface.
+
+Google publishes an open format for this file, still marked alpha: colours, type, spacing, corners, motion and components as values, followed by the reasons in plain text. A command checks it for broken references and low contrast.
+
+```text
+Create DESIGN.md in the project root from the visual direction we approved.
+Use the google-labs-code/design.md format. Include colours, typography, spacing,
+components and a motion section: durations, easings, stagger, scrub, pin lengths,
+and what happens with prefers-reduced-motion. Add one line to CLAUDE.md: read
+DESIGN.md before any interface change. Do not change the interface yet.
+```
+
+**PowerShell · check the file**
+```powershell
+npx @google/design.md lint DESIGN.md
+```
+
+### Check frames, not only code
+
+Code can be correct while the scroll stutters. In step 4 of the build loop, ask for evidence:
+
+```text
+Check the scroll scene in a real browser with Playwright.
+1. Take screenshots at 0, 25, 50, 75 and 100% of the scene, at 1440 px and 390 px.
+2. Look at each one: overlaps, cut text, empty screens, jumps between two frames.
+3. Repeat with reduced motion turned on: all the content must be readable.
+4. Measure layout shift (CLS) and report the number.
+Fix what you find, then show me the before and after screenshots.
+```
+
+Google's thresholds for a good page are a CLS of 0.1 or less and a response to clicks (INP) of 200 milliseconds or less. Then scroll the page yourself on a mid-range phone: no screenshot shows how it feels.
+
+### What to avoid
+
+- **Taking over the scroll.** Animate what appears, but let the page move at the visitor's speed.
+- **Animating size or position.** Changing `width`, `height`, `top` or `left` makes the browser redo the layout at every frame. Use `transform` and `opacity`.
+- **Heavy media at the top.** Compress videos and images, show a still picture first, and load the rest when it is needed. Otherwise decoding blocks the scroll.
+- **Two animation libraries on one page.** Choose GSAP or Framer Motion (now called Motion).
+- **Servers left connected.** Remove the ones you no longer use with `claude mcp remove <name>`.
+- **Old package names.** `@21st-dev/magic` is kept only for old set-ups, and UI/UX Pro Max calls its old `uipro-cli` package out of date. Use the commands on this page.
 
 ## Toolkit · Claude Code commands and integrations
 
@@ -2990,6 +3176,7 @@ Test on a real mid-range phone, not only on your computer.
 | Playwright | Automated E2E tests in the browser. | Installed in BP-01 as a development dependency. |
 | Supabase agent skills | Supabase development and security guidelines for the agent. | `npx skills add supabase/agent-skills` |
 | Design and 3D skills | Visual direction, interface review, accessibility, three.js. | Commands in [Design and 3D skills](#toolkit--design-and-3d-skills). |
+| Motion skills and design MCPs | Scroll animations, references, components, images and video. | Commands in [Motion skills and design MCPs](#toolkit--motion-skills-and-design-mcps). |
 
 > [!WARNING]
 > **Limits that depend on the environment**
@@ -3026,6 +3213,7 @@ Print it or copy it into `docs/STATUS.md` at the start of every project. Each bl
 - [ ] `/setup-matt-pocock-skills`: GitHub, default labels, single-context.
 - [ ] `build-phase` and `tech-debt` labels.
 - [ ] Website or web app: `web-design-guidelines` skill in the project; three.js skills only if you need 3D.
+- [ ] Scroll animations: `gsap-skills` in the project; only the design MCPs you will use, with a spending limit.
 
 ##### F1 · Preliminary spec
 
@@ -3053,6 +3241,7 @@ Print it or copy it into `docs/STATUS.md` at the start of every project. Each bl
 - [ ] Mockups or prototypes for uncertain screens.
 - [ ] Critical review with a subagent; critical problems fixed.
 - [ ] **G3** spec v1.0 approved; commit.
+- [ ] If the product has an interface: `DESIGN.md` written, checked and mentioned in `CLAUDE.md`.
 
 ##### F4 · Build phases
 
@@ -3219,7 +3408,7 @@ The playbook's technical terms in one line each. The numbered notes explain them
 
 ## Appendix B · Sources and verification date
 
-All sources were consulted on 11–12 November 2026, except those on design and 3D skills, consulted on 28 December 2026. Pricing pages and documentation change often: check again before buying, or if a command doesn't behave as described.
+All sources were consulted on 11–12 November 2026, except those on design, 3D and motion skills, consulted on 28 December 2026. Pricing pages and documentation change often: check again before buying, or if a command doesn't behave as described.
 
 | Source | Used for |
 |---|---|
@@ -3238,6 +3427,18 @@ All sources were consulted on 11–12 November 2026, except those on design and 
 | `threejs-devtools-mcp` repository<br><https://github.com/DmitriyGolub/threejs-devtools-mcp> | What the scene inspector does, installation. |
 | `pbakaus/impeccable` repository<br><https://github.com/pbakaus/impeccable> | The alternative to `frontend-design`: commands and automatic check. |
 | Discover plugins and Plugin security<br><https://code.claude.com/docs/en/discover-plugins> and <https://code.claude.com/docs/en/plugins/security> | Installing plugins, `/reload-plugins`, warning on third-party plugins. |
+| **Motion skills and design MCPs** |  |
+| `greensock/gsap-skills` repository and GSAP licence<br><https://github.com/greensock/gsap-skills> and <https://gsap.com/standard-license> | The eight skills, installation; what the free licence allows. |
+| ScrollTrigger documentation<br><https://gsap.com/docs/v3/Plugins/ScrollTrigger/> | Meaning of `pin`, `scrub`, `start` and `end`. |
+| `scroll-experience` skill<br><https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/scroll-experience> | Contents, licence, risk label. |
+| `ui-ux-pro-max-skill` repository<br><https://github.com/nextlevelbuilder/ui-ux-pro-max-skill> | Contents, installation, Python requirement. |
+| React Bits and Paper Shaders<br><https://github.com/DavidHDev/react-bits> and <https://github.com/paper-design/shaders> | Installation and licences. |
+| Awwwards MCP and Mobbin<br><https://github.com/INSANE0777/Awwwards-mcp> and <https://docs.mobbin.com/mcp/clients/claude-code-cli> | Installation, requirements, plan needed. |
+| Figma, Paper, shadcn/ui, 21st.dev<br><https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/>, <https://paper.design/docs/mcp>, <https://ui.shadcn.com/docs/mcp>, <https://21st.dev/mcp> | Installation, limits and prices. |
+| Recraft, fal, OpenArt, Higgsfield<br><https://www.recraft.ai/mcp>, <https://fal.ai/docs/documentation/setting-up/mcp>, <https://openart.ai/mcp>, <https://higgsfield.ai/mcp> | Installation, credits. |
+| DESIGN.md format<br><https://github.com/google-labs-code/design.md> | Contents of the file, check command, alpha status. |
+| web.dev and MDN<br><https://web.dev/articles/cls>, <https://web.dev/articles/inp>, <https://web.dev/articles/animations-guide>, <https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline> | CLS and INP thresholds, which properties to animate, browser support. |
+| Paralect and Snyk guides<br><https://www.paralect.com/mcp/top-design-mcp-servers> and <https://snyk.io/articles/top-claude-skills-ui-ux-engineers/> | Further reading: comparisons of design MCPs and interface skills. |
 | **Claude Code (official documentation)** |  |
 | Quickstart<br><https://code.claude.com/docs/en/quickstart> | Installation on Windows, macOS and Linux; accounts; essential commands. |
 | Commands<br><https://code.claude.com/docs/en/commands> | Built-in commands and bundled skills, aliases, requirements. |
@@ -3257,4 +3458,4 @@ All sources were consulted on 11–12 November 2026, except those on design and 
 > [!NOTE]
 > **How to keep the playbook up to date**
 >
-> Once a quarter: (1) compare the skills list with the `mattpocock/skills` README and read the changelog on aihero.dev, then check that the design and 3D skills are still maintained; (2) skim `/release-notes` in Claude Code; (3) check the pricing pages again; (4) update the templates and the quick reference. You can ask Claude to do it for you with a scheduled task.
+> Once a quarter: (1) compare the skills list with the `mattpocock/skills` README and read the changelog on aihero.dev, then check that the design, 3D and motion skills are still maintained; (2) skim `/release-notes` in Claude Code; (3) check the pricing pages again; (4) update the templates and the quick reference. You can ask Claude to do it for you with a scheduled task.

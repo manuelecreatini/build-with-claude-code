@@ -3,7 +3,7 @@
 title: "Toolkit · Skill di design e 3D"
 description: "Le skill di Matt Pocock coprono l'ingegneria: decidono, specificano, costruiscono e revisionano. Non insegnano a Claude a fare un prodotto bello da vedere e…"
 lastVerified: 2026-12-28
-editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L2789
+editUrl: https://github.com/manuelecreatini/build-with-claude-code/blob/main/content-source/playbook.it.md?plain=1#L2791
 sidebar:
   order: 3
 ---
@@ -102,7 +102,7 @@ typography, layout and the one element people will remember. Explain why each
 one fits our users. Do not write code until I choose.
 ```
 
-2. Trasforma la direzione scelta in regole: `/design:design-system` per definire colori, caratteri, spaziature e componenti, salvati in `docs/`.
+2. Trasforma la direzione scelta in regole: `/design:design-system` per definire colori, caratteri, spaziature e componenti, salvati in `DESIGN.md` (vedi [Skill per il movimento e MCP di design](/it/toolkit/motion-and-media/)).
 3. Costruisci una schermata alla volta nel build loop, partendo da quelle regole.
 4. Rivedi ogni schermata finita su desktop e mobile: `/web-design-guidelines` sui file modificati, `/design:design-critique` su uno screenshot.
 5. Prima del lancio esegui `/design:accessibility-review` sui percorsi principali.
@@ -125,7 +125,7 @@ Prova su un vero telefono di fascia media, non solo sul tuo computer.
 ## Cosa evitare
 
 - **Installare tutto.** Il nome e la descrizione di ogni skill occupano contesto in ogni sessione. Tieni il set 3D nei progetti che lo usano ed esegui `/skill-doctor` per vedere quanto costa ciascuna skill.
-- **Due guide per lo stesso lavoro.** Impeccable (`pbakaus/impeccable`, licenza Apache 2.0, circa 132.000 stelle) è un'alternativa molto diffusa a `frontend-design`: 24 comandi, più un controllo automatico dopo ogni modifica a un file di interfaccia. Scegli una delle due, o riceverai consigli in contrasto.
+- **Due guide per lo stesso lavoro.** Impeccable (`pbakaus/impeccable`, licenza Apache 2.0, circa 132.000 stelle) è un'alternativa molto diffusa a `frontend-design`: 24 comandi, più un controllo automatico dopo ogni modifica a un file di interfaccia. Scegli una delle due, o riceverai consigli in contrasto. `ui-ux-pro-max`, nella pagina successiva, funziona meglio come catalogo di palette e font che come seconda guida.
 - **La stessa skill due volte.** Anche il plugin `example-skills` di Anthropic contiene `frontend-design`: per questo il comando qui sopra installa solo le due skill che servono.
 - **Vecchie guide che citano `claude-plugins-community`.** Il suo README dice che il repository è deprecato e verrà eliminato. Cerca i plugin nel marketplace ufficiale o su claude.ai/plugins.
 

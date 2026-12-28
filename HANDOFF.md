@@ -375,6 +375,17 @@ Replaces the homepage and colours of the "Workbench" redesign above; the fonts a
   and `anthropics/skills`. **Not run:** the `threejs-devtools-mcp` server itself (from its README).
 - **Left out on purpose:** `anthropics/claude-plugins-community`, which its README marks deprecated.
 
+### Motion skills and design MCPs in the guide (same branch, 2026-12-28)
+
+- **New page** `toolkit/motion-and-media` (both locales, generated): scroll and motion skills,
+  animated components, MCP servers with their cost, numeric prompts, `DESIGN.md`, frame checks.
+- **Not installed by us:** commands, limits and prices were read on each publisher's page. The page
+  says so. Higgsfield's prices could not be read, so the page sends readers to their site.
+- **Our own numbers:** the "Say numbers, not adjectives" starting values are suggestions, not sourced.
+- **Names that mislead:** `immersive-scroll-experience` is really `scroll-experience`; `react-bits`
+  on npm is an unrelated package; `@21st-dev/magic` and `uipro-cli` are superseded.
+- **Checklist:** one new item at the end of F0 (every project) and one at the end of F3.
+
 ## Gotchas
 
 - Astro 7's MDX compiler is `satteri`, not `@mdx-js/mdx`. `check-mdx.mjs` resolves it from
